@@ -377,7 +377,7 @@ void main() {
   vec2 uv = v_sampleUV + uvOffset;
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
 
-  vec4 texColor = texture(u_tex, uv);
+  vec4 texColor = texture(u_tex, uv, -0.5);
   if (texColor.a < 0.05) discard;
   float highlight = clamp(v_effectHighlight * max(0.0, u_effectHighlightStrength), 0.0, 1.0);
   vec3 litRgb = mix(texColor.rgb, vec3(1.0), highlight * 0.52);
@@ -490,7 +490,7 @@ void main() {
     outColor = vec4(0.0);
     return;
   }
-  outColor = texture(u_tex, uv);
+  outColor = texture(u_tex, uv, -0.5);
 }
 `,
   xo = `#version 300 es
@@ -602,6 +602,7 @@ function createIo(J, Ue, Xe, Ie) {
     q = null,
     ce = 0,
     ge = 0,
+    Pr = 1,
     ve = 0,
     Z = 0,
     ie = !0,
@@ -761,8 +762,8 @@ function createIo(J, Ue, Xe, Ie) {
   }
   function Ut() {
     if (!e || !S.value) return;
-    const a = Math.max(32, Math.floor(S.value.width * Yt)),
-      r = Math.max(32, Math.floor(S.value.height * Yt));
+    const a = Math.max(32, Math.floor((S.value.width / Pr) * Yt)),
+      r = Math.max(32, Math.floor((S.value.height / Pr) * Yt));
     if (l.width === a && l.height === r && l.textures[0] && l.textures[1])
       return;
     if (
@@ -916,8 +917,10 @@ function createIo(J, Ue, Xe, Ie) {
   function Ct(a = !1) {
     if (!S.value || !e || (!a && !ie)) return;
     oa();
-    const r = Math.max(1, Math.floor(ce)),
-      o = Math.max(1, Math.floor(ge));
+    // Draw at the screen's real pixels (display scaling included); CSS pixels alone look soft when stretched.
+    Pr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const r = Math.max(1, Math.round(ce * Pr)),
+      o = Math.max(1, Math.round(ge * Pr));
     (r !== ve || o !== Z) &&
       ((ve = r),
       (Z = o),
@@ -929,8 +932,7 @@ function createIo(J, Ue, Xe, Ie) {
     const n = ra();
     ($ = n.cols), (Te = n.rows), (qe = n.cols * n.rows), (ie = !1);
   }
-  // Full-resolution renders (up to 8192px) would need ~160 MB of GPU memory each and alias without
-  // mipmaps, so the texture is resampled once, in high quality, to at most 4096px (above a 4K canvas).
+  // Full-resolution renders (up to 8192px) would need ~160 MB of GPU memory each, so the texture is resampled once, in high quality, to at most 4096px (above a 4K canvas).
   function fitTexture(img) {
     const cap = Math.min(4096, e.getParameter(e.MAX_TEXTURE_SIZE));
     const k = cap / Math.max(img.naturalWidth, img.naturalHeight);
@@ -956,6 +958,9 @@ function createIo(J, Ue, Xe, Ie) {
           (e.bindTexture(e.TEXTURE_2D, G[a]),
           e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !0),
           e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, fitTexture(o)),
+          // Mipmaps keep fine detail clean when the render is drawn smaller than its texture.
+          e.generateMipmap(e.TEXTURE_2D),
+          e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.LINEAR_MIPMAP_LINEAR),
           (K[a] = !0),
           (et[a] = o.width > 0 && o.height > 0 ? o.width / o.height : 1),
           a === 0 && o.width > 0 && ((Ze = o.height / o.width), St()),

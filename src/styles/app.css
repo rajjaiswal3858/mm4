@@ -202,10 +202,16 @@ footer .-w.after .ip-1 a[data-v-a41b36d1] { color: rgba(var(--c-yellow-rgb), 0.9
 header .-w > .button.-reverse { background-color: rgba(var(--c-black-rgb), 0.42); }
 header.-dark .-w > .button.-reverse { background-color: rgba(var(--c-yellow-rgb), 0.72); }
 
-/* Furniture hero: the original composite was a pale sand scene under dark copy; the interior render is
-   mid-toned, so it is rendered light and airy (detail kept, tones lifted) for the dark title and copy. */
-figure.sharp[data-v-263c9f6a] img,
-figure.blured[data-v-263c9f6a] img { filter: brightness(1.32) contrast(0.58) saturate(0.85); }
+/* Furniture hero: the render is shown in its own colours and contrast (no filter), so on desktop the
+   title and copy are cream with a soft shadow instead of the image being washed out for dark text. */
+@media (min-width: 1024px) {
+  .c-welcome .sticky-wrapper .sticky-holder .title[data-v-263c9f6a],
+  .c-welcome .sticky-wrapper .sticky-holder .-w[data-v-263c9f6a] { color: var(--c-yellow); text-shadow: 0 0 0.15em rgba(0, 0, 0, 0.35), 0 0.05em 0.9em rgba(0, 0, 0, 0.55); }
+  .c-welcome .sticky-wrapper .sticky-holder .title[data-v-263c9f6a] { text-shadow: 0 0 0.04em rgba(0, 0, 0, 0.6), 0 0.02em 0.16em rgba(0, 0, 0, 0.6), 0 0.04em 0.4em rgba(0, 0, 0, 0.5); }
+}
+@media (max-width: 1023px) {
+  .c-welcome .sticky-wrapper .sticky-holder .-w[data-v-263c9f6a] { background: radial-gradient(closest-side, rgba(var(--c-yellow-rgb), 0.85) 55%, rgba(var(--c-yellow-rgb), 0)); }
+}
 
 /* Furniture carousel: pieces sit at the foot of the portrait frame at their own proportions instead of
    being cropped to fill it, so wide pieces (consoles, sofas) stay clear of the curved title ring. */
@@ -213,7 +219,10 @@ figure.blured[data-v-263c9f6a] img { filter: brightness(1.32) contrast(0.58) sat
 
 /* Text over photography. The original images behind these elements were dark; the Marquis Manor
    interiors are light, so the image is toned (not the text recoloured). */
-.connection-figure .-w figure[data-v-f3038ea5] img { filter: brightness(0.6); } /* "The Atelier" */
+/* "The Atelier": lightly toned only; the text carries its own shadow. */
+.connection-figure .-w figure[data-v-f3038ea5] img { filter: brightness(0.85); }
+.s-wrapper .c-connection .figure-holder.-w[data-v-f3038ea5] { text-shadow: 0 0 0.15em rgba(0, 0, 0, 0.35), 0 0.05em 0.9em rgba(0, 0, 0, 0.6); }
+.s-wrapper .c-connection .-w .label[data-v-f3038ea5] { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6) 35%, rgba(0, 0, 0, 0)); margin-inline: -3em; padding: 2em 3em; }
 /* Collections gallery counter / name over the interiors, and the card-stack piece name over product
    photos: a soft shadow/halo in the opposite tone gives them a clean edge. */
 .c-places .sequesnce-nav[data-v-7eb8a498] { text-shadow: 0 1px 2px rgba(var(--c-black-rgb), 0.55), 0 0 24px rgba(var(--c-black-rgb), 0.45); }

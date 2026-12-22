@@ -6,7 +6,8 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "extract": "node scripts/extract-css.mjs"
+    "extract": "node scripts/extract-css.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@fiddle-digital/string-tune": "1.2.7",

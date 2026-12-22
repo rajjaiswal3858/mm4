@@ -946,18 +946,37 @@ function createIo(J, Ue, Xe, Ie) {
     x.drawImage(img, 0, 0, c.width, c.height);
     return c;
   }
+  // Decode and resample off the main thread, so scrolling stays smooth; browsers without
+  // createImageBitmap resizing use fitTexture.
+  async function textureSource(img, url) {
+    try {
+      const cap = Math.min(4096, e.getParameter(e.MAX_TEXTURE_SIZE));
+      const k = Math.min(1, cap / Math.max(img.naturalWidth, img.naturalHeight));
+      const blob = await (await fetch(url)).blob();
+      return await createImageBitmap(blob, {
+        resizeWidth: Math.round(img.naturalWidth * k),
+        resizeHeight: Math.round(img.naturalHeight * k),
+        resizeQuality: "high",
+        imageOrientation: "flipY", // UNPACK_FLIP_Y does not apply to bitmaps
+      });
+    } catch {
+      return null;
+    }
+  }
   // One image at a time: decoding seven 42-megapixel files at once can exhaust a phone's memory.
   let texQueue = Promise.resolve();
   function na(a, r) {
     texQueue = texQueue.then(() => new Promise((done) => {
     const o = new Image();
     (o.crossOrigin = "anonymous"),
-      (o.onload = () => {
+      (o.onload = async () => {
+        const bmp = e && G[a] ? await textureSource(o, r) : null;
         !e ||
           !G[a] ||
           (e.bindTexture(e.TEXTURE_2D, G[a]),
+          e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !bmp),
+          e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, bmp ?? fitTexture(o)),
           e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !0),
-          e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, fitTexture(o)),
           // Mipmaps keep fine detail clean when the render is drawn smaller than its texture.
           e.generateMipmap(e.TEXTURE_2D),
           e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.LINEAR_MIPMAP_LINEAR),
@@ -965,6 +984,7 @@ function createIo(J, Ue, Xe, Ie) {
           (et[a] = o.width > 0 && o.height > 0 ? o.width / o.height : 1),
           a === 0 && o.width > 0 && ((Ze = o.height / o.width), St()),
           ae());
+        bmp?.close();
         done();
       }),
       (o.onerror = () => {

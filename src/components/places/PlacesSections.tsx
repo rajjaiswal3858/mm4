@@ -69,7 +69,7 @@ export function PlacesFeatures() {
           <BaseImage scope={S} className="" src="/images/marquis/figures/egg-table.webp" alt={PRODUCTS.eggTable.name} />
         </Feature>
         <div className="fox" string="progress" string-id="places-feature-fox" {...V}>
-          <BaseImage scope={S} fit src="/images/marquis/interiors/bedroom.jpg" alt="Bedroom interior by Marquis Manor" />
+          <BaseImage scope={S} fit src="/images/marquis/interiors/bedroom.webp" alt="Bedroom interior by Marquis Manor" />
         </div>
       </GridRow>
       <svg className="places-features-path" viewBox="0 0 1440 1080" preserveAspectRatio="none" {...V}>

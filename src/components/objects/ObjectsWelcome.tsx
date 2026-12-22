@@ -30,8 +30,8 @@ export default function ObjectsWelcome() {
       <div className="sticky-wrapper" {...V}>
         <div className="sticky-holder" {...V}>
           {!mobile && <Fig key="blured" cls="blured" src="/images/marquis/interiors/furniture-hero-blured.webp" />}
-          {!mobile && <Fig key="sharp" cls="sharp" src="/images/marquis/interiors/furniture-hero.jpg" alt="Mask Collection living room by Marquis Manor" />}
-          {mobile && <Fig key="m-sharp" cls="sharp" src="/images/marquis/interiors/furniture-hero-mobile.jpg" alt="Living room interior by Marquis Manor" />}
+          {!mobile && <Fig key="sharp" cls="sharp" src="/images/marquis/interiors/furniture-hero.webp" alt="Mask Collection living room by Marquis Manor" />}
+          {mobile && <Fig key="m-sharp" cls="sharp" src="/images/marquis/interiors/furniture-hero-mobile-hq.webp" alt="Living room interior by Marquis Manor" />}
           <span className="title -lrg" string="split" string-split="char[random(0,10)]" string-copy-from="objects-welcome" {...V}>
             Signature{' '}
             <span className="m-break" {...V} />

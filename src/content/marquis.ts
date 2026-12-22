@@ -73,7 +73,7 @@ export const COLLECTIONS: Collection[] = [
       'The Ocean Collection by Marquis Manor draws inspiration from both the mystery and the serene beauty of the sea. Every artwork stirs feelings of serenity, sophistication, and enduring linkage to water marvels of the world.',
     short: 'Fluid forms and organic textures drawn from ocean waves, marine life and coastal elements.',
     signature: 'Calming hues of the sea.',
-    image: `${IMG}/collections/ocean.jpg`,
+    image: `${IMG}/collections/ocean.webp`,
   },
   {
     name: 'Astronomica',
@@ -82,7 +82,7 @@ export const COLLECTIONS: Collection[] = [
       'The Astronomica Collection symbolizes the wonders of the universe. Each piece is designed with cosmic patterns, starry accents and celestial hues to reflect the awe, beauty, and majesty of the cosmos.',
     short: 'Cosmic patterns, starry accents and celestial hues inspired by the night sky and beyond.',
     signature: 'Ethereal elegance.',
-    image: `${IMG}/collections/astronomica.jpg`,
+    image: `${IMG}/collections/astronomica.webp`,
   },
   {
     name: 'Jungle Book',
@@ -91,7 +91,7 @@ export const COLLECTIONS: Collection[] = [
       'The Jungle Book Collection is inspired by the unblemished beauty and vibrancy of nature. Each piece celebrates wild textures, colors, and vivid patterns that recall the forests, creatures, and journey of the wild.',
     short: 'Wild textures, colours and vivid patterns that recall the forests and creatures of the wild.',
     signature: 'Signature piece: Egg Center Table.',
-    image: `${IMG}/collections/jungle-book.jpg`,
+    image: `${IMG}/collections/jungle-book.webp`,
   },
   {
     name: 'Marquis Sustainable',
@@ -100,7 +100,7 @@ export const COLLECTIONS: Collection[] = [
       'The Marquis Sustainable Collection embraces sustainable living and timeless design. All products are made using responsibly sourced materials and sustainable production methods.',
     short: 'Responsibly sourced materials and sustainable production, balancing modern luxury with a greener future.',
     signature: 'Signature piece: Earth Sofa.',
-    image: `${IMG}/collections/sustainable.jpg`,
+    image: `${IMG}/collections/sustainable.webp`,
   },
   {
     name: 'Circus',
@@ -109,7 +109,7 @@ export const COLLECTIONS: Collection[] = [
       'Inspired by the fantastical circus arts, the Circus Collection by Marquis Manor pairs vivid colors, fanciful forms, and dynamic textures to evoke the joy, playfulness, drama, and nostalgia of the big top.',
     short: 'Vivid colours, fanciful forms and dynamic textures that bring fun and theatricality to a space.',
     signature: 'The joy of the big top.',
-    image: `${IMG}/collections/circus.jpg`,
+    image: `${IMG}/collections/circus.webp`,
   },
   {
     name: 'House of Cards',
@@ -118,7 +118,7 @@ export const COLLECTIONS: Collection[] = [
       'The House of Cards Collection from Marquis Manor conveys the balance and bold geometric shapes of stacked cards, with strong line work, layered shapes and dynamic patterns.',
     short: 'Strong line work and layered shapes exploring the tension between stability and fragility.',
     signature: 'Symmetry, gravity and visual tension.',
-    image: `${IMG}/collections/house-of-cards.jpg`,
+    image: `${IMG}/collections/house-of-cards.webp`,
   },
   {
     name: 'Mask',
@@ -127,7 +127,7 @@ export const COLLECTIONS: Collection[] = [
       "Influenced by the mystery associated with cultural masks and hidden identities, Marquis Manor's Mask Collection creates a bold statement with artful details, rich carvings, style in contrast, and mystery.",
     short: 'Artful details and rich carvings fusing traditional inspiration, symbolism and modern art.',
     signature: 'The art of disguise.',
-    image: `${IMG}/collections/mask.jpg`,
+    image: `${IMG}/collections/mask.webp`,
   },
 ];
 
@@ -157,8 +157,8 @@ export const PRODUCTS: Record<string, Product> = {
     name: 'Wing Console',
     category: 'Console',
     collection: 'Angel',
-    image: `${IMG}/products/wing-console.jpg`,
-    card: `${IMG}/products/wing-console-card.jpg`,
+    image: `${IMG}/products/wing-console-hq.webp`,
+    card: `${IMG}/products/wing-console-card-hq.webp`,
     cardCutout: `${IMG}/row/wing-console.webp`,
     trimmed: true,
     cutout: `${IMG}/cutouts/wing-console.webp`,
@@ -170,8 +170,8 @@ export const PRODUCTS: Record<string, Product> = {
     collection: 'Angel',
     dimensions: 'W 180cm × D 90cm × H 75cm',
     materials: 'Marble, metal, fiberglass',
-    image: `${IMG}/products/angel-center-table.jpg`,
-    card: `${IMG}/products/angel-center-table-card.jpg`,
+    image: `${IMG}/products/angel-center-table.webp`,
+    card: `${IMG}/products/angel-center-table-card-hq.webp`,
     cardCutout: `${IMG}/row/angel-center-table.webp`,
     cutout: `${IMG}/cutouts/angel-center-table.webp`,
     trimmed: true,
@@ -184,7 +184,7 @@ export const PRODUCTS: Record<string, Product> = {
     dimensions: 'W 210cm × D 90cm × H 90cm',
     materials: 'Upholstery, resin, fiberglass, beaten metal, HDHMR',
     image: `${IMG}/cutouts/crocodile-sofa.webp`,
-    card: `${IMG}/products/crocodile-sofa-card.jpg`,
+    card: `${IMG}/products/crocodile-sofa-card.webp`,
     cardCutout: `${IMG}/row/crocodile-sofa.webp`,
     cutout: `${IMG}/cutouts/crocodile-sofa.webp`,
     trimmed: true,

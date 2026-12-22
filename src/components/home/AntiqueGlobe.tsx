@@ -1,11 +1,12 @@
 'use client';
 
 // Antique desk globe: the "Antique Globe" 3D model by Matthew Collings (Sketchfab, CC BY 4.0),
-// shrunk for the web to /models/antique-globe.glb (textures 2K/1K JPEG, ~3 MB).
+// shrunk for the web to /models/antique-globe.glb (textures 2K/1K WebP, meshopt geometry, ~2 MB).
 // Rendered with three.js on a transparent canvas so it sits on the parchment map. The ball turns
 // slowly on its own tilted axis inside the brass stand; drag to turn the whole model around and tilt
 // the view (with inertia).
-// three.js and the model load only when the section nears the viewport; rendering pauses off-screen
+// three.js and the model download in parallel once the browser is idle after start-up (or as soon as the
+// section nears the viewport) and are set up when it is near; rendering pauses off-screen
 // and the idle spin honours reduced motion.
 import { useEffect, useRef } from 'react';
 
@@ -15,6 +16,24 @@ const CREDIT_URL = 'https://sketchfab.com/3d-models/antique-globe-78b47132c6be42
 const AZIMUTH = (-18 * Math.PI) / 180;
 const ELEVATION = (12 * Math.PI) / 180;
 const FOV = 30;
+
+const fetchAssets = () =>
+  Promise.all([
+    import('three'),
+    import('three/examples/jsm/loaders/GLTFLoader.js'),
+    import('three/examples/jsm/environments/RoomEnvironment.js'),
+    import('three/examples/jsm/libs/meshopt_decoder.module.js'),
+    fetch(MODEL).then((r) => {
+      if (!r.ok) throw new Error(`${MODEL}: HTTP ${r.status}`);
+      return r.arrayBuffer();
+    }),
+  ]);
+let assets: ReturnType<typeof fetchAssets> | null = null;
+const loadAssets = () =>
+  (assets ??= fetchAssets().catch((err) => {
+    assets = null; // allow another try
+    throw err;
+  }));
 
 export default function AntiqueGlobe({ className = '' }: { className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -28,9 +47,7 @@ export default function AntiqueGlobe({ className = '' }: { className?: string })
     let cleanup = () => {};
 
     const start = async () => {
-      const THREE = await import('three');
-      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+      const [THREE, { GLTFLoader }, { RoomEnvironment }, { MeshoptDecoder }, data] = await loadAssets();
       if (!alive) return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,7 +69,7 @@ export default function AntiqueGlobe({ className = '' }: { className?: string })
 
       const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 100);
 
-      const gltf = await new GLTFLoader().loadAsync(MODEL);
+      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data, '');
       if (!alive) { renderer.dispose(); envTex.dispose(); pmrem.dispose(); return; }
       const model = gltf.scene;
       // The whole model turns on a pivot (yaw); the camera orbits up/down (pitch).
@@ -135,6 +152,9 @@ export default function AntiqueGlobe({ className = '' }: { className?: string })
         camera.updateProjectionMatrix();
       };
       fit();
+      // Compile shaders and upload textures before the first frame, so the reveal does not stutter.
+      await renderer.compileAsync(scene, camera);
+      if (!alive) { renderer.dispose(); envTex.dispose(); pmrem.dispose(); return; }
 
       // --- interaction: drag to turn the whole model (sideways) and tilt the view (up/down), with
       // inertia. Touch keeps vertical swipes for page scrolling (touch-action: pan-y), so on phones
@@ -233,19 +253,30 @@ export default function AntiqueGlobe({ className = '' }: { className?: string })
       };
     };
 
-    // Load three.js + the model only when the globe gets near the viewport.
+    // Fetch ahead of time when the browser is idle, so the globe is ready before the visitor reaches it.
+    let idleId = 0;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const prefetch = () => { if (alive) loadAssets().catch(() => {}); };
+    // Not tied to the window load event: that waits for every image already requested.
+    if (!saveData) {
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(prefetch, { timeout: 2000 });
+      else setTimeout(prefetch, 1000);
+    }
+
+    // Set the globe up only when it gets near the viewport.
     const near = new IntersectionObserver(
       ([en]) => {
         if (!en.isIntersecting) return;
         near.disconnect();
         start().catch((err) => console.error('AntiqueGlobe:', err));
       },
-      { rootMargin: '600px 0px' },
+      { rootMargin: '1200px 0px' },
     );
     near.observe(root);
 
     return () => {
       alive = false;
+      if (idleId) window.cancelIdleCallback(idleId);
       near.disconnect();
       cleanup();
     };

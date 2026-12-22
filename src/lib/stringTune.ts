@@ -4,6 +4,7 @@
 // same modules, same order, same settings, started at 60fps after hydration.
 import type { StringTune as StringTuneType } from '@fiddle-digital/string-tune';
 import { useEffect, useRef } from 'react';
+import { createNearLazy } from './nearLazy';
 
 export type StringTuneInstance = StringTuneType;
 
@@ -23,7 +24,7 @@ export function initStringTune(): Promise<StringTuneInstance> {
   readyPromise = pageHydrated.then(() => import('@fiddle-digital/string-tune')).then((m) => {
     const t = m.StringTune.getInstance();
     t.use(m.StringResponsive, { settings: { mobile: { min: 0, max: 1024, enable: true }, desktop: { min: 1025, max: undefined, enable: true } } });
-    t.use(m.StringLazy);
+    t.use(createNearLazy(m.StringLazy));
     t.use(m.StringCursor);
     t.use(m.StringSpotlight, { lerp: 0.9 });
     t.use(m.StringParallax);

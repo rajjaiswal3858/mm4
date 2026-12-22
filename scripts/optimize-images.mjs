@@ -6,6 +6,8 @@
 // • JPEG/PNG and lossless WebP over 150 KB become lossy WebP; lossy WebP is left alone (no generation loss).
 // • Files in KEEP_NAME stay JPEG because generated stylesheets refer to them.
 // • Originals are moved to image-originals/ (not served). References in src/ are updated.
+// • Makes screen-sized copies of very large images in public/images/sized/. The lazy loader picks the smallest
+//   one that still covers the screen's real pixels: decoding a 42-megapixel photo while scrolling takes ~1 s.
 // • Writes src/content/imageSizes.json, which lets the lazy loader reserve space without downloading.
 import sharp from 'sharp';
 import fs from 'node:fs';
@@ -17,6 +19,8 @@ const backup = path.join(root, 'image-originals');
 const MIN_BYTES = 150 * 1024;
 const KEEP_NAME = new Set(['/images/home/w-bg.jpg']);
 const JOBS = 3;
+const WIDTHS = [960, 1920, 2880, 4096];
+const sizedDir = path.join(pub, 'images', 'sized');
 sharp.concurrency(3);
 sharp.cache(false); // cached files stay open on Windows and then cannot be moved
 
@@ -38,6 +42,7 @@ const isLosslessWebp = (f) => {
 const refs = (url) => [url, url.replace('/images/marquis/', '${IMG}/'), url.replace('/images/marquis/expertise/', '${IMG}/')];
 
 const todo = walk(path.join(pub, 'images')).filter((f) => {
+  if (f.startsWith(sizedDir)) return false;
   if (!/\.(jpe?g|png|webp)$/i.test(f) || fs.statSync(f).size < MIN_BYTES) return false;
   const url = '/' + path.relative(pub, f).replaceAll('\\', '/');
   if (!refs(url).some((r) => text.includes(r))) return false;
@@ -88,8 +93,32 @@ for (const f of sources) {
 // Pixel sizes for the lazy loader (src/lib/nearLazy.ts).
 const sizes = {};
 for (const f of walk(path.join(pub, 'images')).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort()) {
+  if (f.startsWith(sizedDir)) continue;
   const m = await sharp(fs.readFileSync(f)).metadata();
   sizes[toUrl(pub, f)] = [m.width, m.height];
 }
+
+// Screen-sized copies, made from the untouched original when there is one.
+const srcText = sources.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+const resize = [];
+for (const [url, size] of Object.entries(sizes)) {
+  if (size[0] < 2000 || !refs(url).some((r) => srcText.includes(r))) continue;
+  const widths = WIDTHS.filter((w) => w < size[0] * 0.8);
+  size.push(...widths);
+  const file = path.join(pub, url);
+  const stem = path.join(backup, url).replace(/(-hq)?\.\w+$/, '');
+  const original = ['.jpg', '.png', '.webp'].map((x) => stem + x).find((x) => fs.existsSync(x)) ?? file;
+  for (const w of widths) {
+    const out = path.join(sizedDir, String(w), path.relative('/images', url)).replace(/\.\w+$/, '.webp');
+    if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(file).mtimeMs) resize.push({ original, out, w });
+  }
+}
+await Promise.all(Array.from({ length: JOBS }, async () => {
+  for (let r; (r = resize.shift()); ) {
+    fs.mkdirSync(path.dirname(r.out), { recursive: true });
+    await sharp(fs.readFileSync(r.original)).keepIccProfile().resize({ width: r.w, kernel: 'lanczos3' })
+      .webp({ quality: 92, alphaQuality: 100, effort: 4, smartSubsample: true }).toFile(r.out);
+  }
+}));
 fs.writeFileSync(path.join(root, 'src/content/imageSizes.json'), `{\n${Object.entries(sizes).map(([k, v]) => `  ${JSON.stringify(k)}: [${v}]`).join(',\n')}\n}\n`);
 console.log(`total ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`);

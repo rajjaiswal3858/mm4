@@ -416,3 +416,6 @@ header.-dark .-w > .button.-reverse { background-color: rgba(var(--c-yellow-rgb)
 @media (prefers-reduced-motion: reduce) {
   .c-places .places-story .-w .sticky-container .-gc .sequence-container .sequence-controller figure.-entering.-entering[data-v-7eb8a498] img { transform: translateZ(0); }
 }
+
+/* The autoplay ring redraws constantly: on its own layer it no longer repaints the photo behind it. */
+.c-places .sequesnce-nav nav button.next[data-v-7eb8a498] { will-change: transform; }

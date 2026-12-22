@@ -87,10 +87,27 @@ export default function Places({ scope }: { scope: string }) {
 
     apply(0);
     reset();
-    raf = requestAnimationFrame(tick);
+    // The ring repaints on every tick, so autoplay runs only while its button is on screen: ticking all the
+    // time made the rest of the page scroll unevenly. The countdown continues from where it stopped.
+    let hiddenAt = performance.now();
+    const seen = new IntersectionObserver((entries) => {
+      const visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !raf) {
+        const away = performance.now() - hiddenAt;
+        start += away;
+        rewindStart += away;
+        raf = requestAnimationFrame(tick);
+      } else if (!visible && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        hiddenAt = performance.now();
+      }
+    });
+    if (nextBtn.current) seen.observe(nextBtn.current);
     const btns = [nextBtn.current, prevBtn.current];
     btns.forEach((b) => { b?.addEventListener('mouseenter', onEnter); b?.addEventListener('mouseleave', onLeave); });
     return () => {
+      seen.disconnect();
       cancelAnimationFrame(raf);
       btns.forEach((b) => { b?.removeEventListener('mouseenter', onEnter); b?.removeEventListener('mouseleave', onLeave); });
     };

@@ -7,7 +7,7 @@ import { pageMeta } from '@/components/policy/pageMeta';
 
 export const metadata: Metadata = pageMeta(
   'Collections',
-  'Explore the Marquis Manor collections — Ocean, Astronomica, Jungle Book, Marquis Sustainable, Circus, House of Cards and Mask — bespoke luxury furniture designed and crafted in-house.',
+  'Explore the Marquis Manor collections — Accessories, Angel, Astronomica, Bagicha, Circus, House of Cards, Jungle Book, Marquis Sustainable, Metamorphosis, Misr and Ocean — bespoke luxury furniture designed and crafted in-house.',
 );
 
 // Collections: an index, one section per collection, then an invitation to visit. Copy: COLLECTIONS and

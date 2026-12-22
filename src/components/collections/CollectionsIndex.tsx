@@ -1,7 +1,7 @@
 'use client';
 
 // Collections › opening: the title and a list of every collection. On desktop the pointed-at (or
-// focused) collection fills the arch on the right; on phones each row carries its own thumbnail.
+// focused) collection fills the rounded square on the right; on phones each row carries its own thumbnail.
 import { useState } from 'react';
 import { COLLECTIONS } from '@/content/marquis';
 import { BaseImage } from '../base/Base';

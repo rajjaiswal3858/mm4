@@ -5,7 +5,7 @@
 // is forwarded to the scatter engine; engine events drive the active place name / meta and header colour.
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import { bus } from '@/lib/bus';
-import { COLLECTIONS } from '@/content/marquis';
+import { HOME_COLLECTIONS } from '@/content/marquis';
 import { useStringTune } from '@/lib/stringTune';
 import { GridRow } from '../base/Base';
 import ImageCircleScatter from './ImageCircleScatter';
@@ -19,7 +19,7 @@ const rnd = () => OFFSETS[Math.floor(Math.random() * OFFSETS.length)];
 
 type Place = { id?: number; name: string; status: string; caption: string; usage: string; object: string };
 // name / mood / short description / made-to-order note / signature line for each collection.
-const PLACES: Place[] = COLLECTIONS.map((c, i) => ({
+const PLACES: Place[] = HOME_COLLECTIONS.map((c, i) => ({
   id: i + 1,
   name: c.name,
   status: c.mood,
@@ -29,7 +29,7 @@ const PLACES: Place[] = COLLECTIONS.map((c, i) => ({
 }));
 // Offsets as server-rendered (randomised again on the client after mount, like the original).
 const SSR_OFFSETS: [number, number][] = [[-1, -0.5], [-1, -0.5], [0.75, -0.25], [0, -0.25], [-0.75, 0.25], [1, 1], [0.25, -0.25]];
-const SRC = COLLECTIONS.map((c) => c.image);
+const SRC = HOME_COLLECTIONS.map((c) => c.image);
 
 export default function PlacesParticles() {
   const sectionRef = useRef<HTMLElement>(null);

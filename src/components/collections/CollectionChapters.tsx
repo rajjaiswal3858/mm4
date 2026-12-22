@@ -8,7 +8,9 @@ import BaseButton from '../base/BaseButton';
 import { BaseImage } from '../base/Base';
 import { jump, slug } from './jump';
 
-const EVENING = ['Astronomica', 'Circus', 'Mask'];
+const EVENING = ['Astronomica', 'Circus', 'Metamorphosis'];
+// Daylight sections with the text on the left, so neighbours alternate.
+const FLIPPED = ['Angel', 'Jungle Book', 'Misr'];
 
 export default function CollectionChapters() {
   return (
@@ -16,14 +18,14 @@ export default function CollectionChapters() {
       {COLLECTIONS.map((c, i) => {
         const evening = EVENING.includes(c.name);
         const next = COLLECTIONS[i + 1];
-        const piece = Object.values(PRODUCTS).find((p) => p.collection === c.name && p.cardCutout);
+        const piece = Object.values(PRODUCTS).find((p) => p.collection === c.name && p.cardCutout && p.dimensions);
         return (
           <section
             key={c.name}
             id={slug(c.name)}
             tabIndex={-1}
             aria-labelledby={`${slug(c.name)}-title`}
-            className={`mm-col ${evening ? '-evening' : '-day'}`}
+            className={`mm-col ${evening ? '-evening' : '-day'}${FLIPPED.includes(c.name) ? ' -flip' : ''}`}
             string=""
             string-id={`collection-${slug(c.name)}`}
             data-header-color={evening ? 'light' : 'dark'}

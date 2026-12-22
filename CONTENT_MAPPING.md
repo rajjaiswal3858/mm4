@@ -35,6 +35,19 @@ Collection placement follows the file labels in "Selected seen randers", then th
 
 Scene PNGs are saved as JPEG quality 100, 4:4:4, at native pixels. Lossless WebP took about four times as long to decode and left the gallery blank between slides. New product cards are JPEG quality 100 at native pixels; their cut-outs are lossless WebP. The animated Signature Pieces row uses 800px copies (`row/`), drawn at about 130px, because scaling the full-size files on every frame made it stutter. The WebGL slideshow resamples its textures to at most 4096px.
 
+## Collections page, 23 Dec 2026
+
+The page lists the 11 collections of themarquismanor.com/collections, in that order, with the full official text. Mask is not one of them; it stays in the home gallery only (`HOME_COLLECTIONS`).
+New photos come from `scene render.rar`. Each shows a piece that the official shop tags with that collection.
+
+| Collection | Render |
+| --- | --- |
+| Accessories | `step console .png` |
+| Angel | `WING CHAIR.png` |
+| Bagicha | `lotus center table.png` |
+| Metamorphosis | `bent chair.png` |
+| Misr | `MISR BED.png` |
+
 ## Routes
 
 | Old (Obsidian Assembly) | New | Official site equivalent |

@@ -5,7 +5,7 @@
 // background on desktop, and an autoplay ring on the "next" button: it fills over 6s (pausing while
 // either arrow is hovered), then clicks "next"; on every slide change it rewinds over 450ms.
 import { CSSProperties, useEffect, useRef, useState } from 'react';
-import { COLLECTIONS } from '@/content/marquis';
+import { HOME_COLLECTIONS } from '@/content/marquis';
 import { useStringTune } from '@/lib/stringTune';
 import { KeyedTransition } from '../app/VTransition';
 import { BaseIcon, BaseImage, GridContent, GridRow } from '../base/Base';
@@ -20,7 +20,7 @@ const EPS = 0.001;
 const G = 0.07843;
 
 // The seven collections featured on the official home page, each with its interior render.
-const PLACES = COLLECTIONS.map((c) => ({ name: c.name, src: c.image }));
+const PLACES = HOME_COLLECTIONS.map((c) => ({ name: c.name, src: c.image }));
 
 const RELIEF: Partial<ReliefOptions> = {
   repeatX: 1, repeatY: 1, radius: 600, riseSpeed: 0.25, decaySpeed: 0.015, spread: 0.32,
@@ -178,7 +178,7 @@ export default function Places({ scope }: { scope: string }) {
           <div className="sticky-container" string="progress" string-enter-vp="top" string-exit-vp="bottom" string-self-disable="" string-id="sticky-container" {...V}>
             <GridContent scope={S} cols="12" mcols="6">
               {!mobile &&
-                COLLECTIONS.slice(1).map((c, i) => (
+                HOME_COLLECTIONS.slice(1).map((c, i) => (
                   <BaseImage key={c.name} scope={S} decoding="async" fit className={`i i-${i + 1}`} src={c.image} alt={`${c.name} Collection`} string-copy-from="sticky-container" string="sequence" string-sequence-trigger={`places-sequencer[${i + 1}]`} />
                 ))}
               <div className="sequence-container" string-copy-from="sticky-container" {...V}>

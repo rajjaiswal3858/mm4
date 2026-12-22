@@ -52,61 +52,63 @@ export const ROUTES = {
 
 const IMG = '/images/marquis';
 
-/** The seven collections shown on the home page of the official site, with their interior renders. */
 export type Collection = {
   name: string;
   /** Short mood line distilled from the collection description. */
   mood: string;
-  /** Official description (first sentence used where space is short). */
+  /** Official description. */
   description: string;
+  /** One line, used where space is short. */
   short: string;
+  /** Closing line, shown where the collection has no featured piece. */
   signature: string;
-  /** Full-resolution render (native pixels, quality 100, 4:4:4). */
+  /** Full-resolution render (native pixels). */
   image: string;
 };
 
+/** Every collection on themarquismanor.com/collections, in the same (alphabetical) order. */
 export const COLLECTIONS: Collection[] = [
   {
-    name: 'Ocean',
-    mood: 'Serenity · Sophistication',
+    name: 'Accessories',
+    mood: 'Intentional · Adaptable',
     description:
-      'The Ocean Collection by Marquis Manor draws inspiration from both the mystery and the serene beauty of the sea. Every artwork stirs feelings of serenity, sophistication, and enduring linkage to water marvels of the world.',
-    short: 'Fluid forms and organic textures drawn from ocean waves, marine life and coastal elements.',
-    signature: 'Calming hues of the sea.',
-    image: `${IMG}/collections/ocean.webp`,
+      'The Accessories Collection embraces the beauty of intentional design. Ranging from stylish accents to practical décor items, each accessory is made to work within an interior context that supports and enhances your space. These accessories will give your living environment personality, charm and the last touch of perfection through meticulous craft and adaptable aesthetic.',
+    short: 'Stylish accents and practical décor, made to support and enhance your space.',
+    signature: 'The last touch of perfection.',
+    image: `${IMG}/collections/accessories.webp`,
+  },
+  {
+    name: 'Angel',
+    mood: 'Grace · Tranquillity',
+    description:
+      'The Angel Collection draws inspiration from beauty and grace that transcends life. Each piece features soft curves, delicate detailing and luminous finishes, each design exudes calmness, purity, and divine elegance and helps to add tranquillity, lightness, and spiritual charm to a modern living space, with inspiration from above.',
+    short: 'Soft curves, delicate detailing and luminous finishes.',
+    signature: 'Inspiration from above.',
+    image: `${IMG}/collections/angel.webp`,
   },
   {
     name: 'Astronomica',
     mood: 'Cosmic · Celestial',
     description:
-      'The Astronomica Collection symbolizes the wonders of the universe. Each piece is designed with cosmic patterns, starry accents and celestial hues to reflect the awe, beauty, and majesty of the cosmos.',
+      'The Astronomica Collection symbolizes the wonders of the universe. Each piece, worthy of contemplation, is designed with cosmic patterns, starry accents and celestial hues to reflect the awe, beauty, and majesty of the cosmos, adding an element of surprise, depth, imagination, and ethereal elegance to interior design inspired by the night sky and beyond.',
     short: 'Cosmic patterns, starry accents and celestial hues inspired by the night sky and beyond.',
     signature: 'Ethereal elegance.',
     image: `${IMG}/collections/astronomica.webp`,
   },
   {
-    name: 'Jungle Book',
-    mood: 'Wild · Vibrant',
+    name: 'Bagicha',
+    mood: 'Floral · Earthy',
     description:
-      'The Jungle Book Collection is inspired by the unblemished beauty and vibrancy of nature. Each piece celebrates wild textures, colors, and vivid patterns that recall the forests, creatures, and journey of the wild.',
-    short: 'Wild textures, colours and vivid patterns that recall the forests and creatures of the wild.',
-    signature: 'Signature piece: Egg Center Table.',
-    image: `${IMG}/collections/jungle-book.webp`,
-  },
-  {
-    name: 'Marquis Sustainable',
-    mood: 'Responsible · Timeless',
-    description:
-      'The Marquis Sustainable Collection embraces sustainable living and timeless design. All products are made using responsibly sourced materials and sustainable production methods.',
-    short: 'Responsibly sourced materials and sustainable production, balancing modern luxury with a greener future.',
-    signature: 'Signature piece: Earth Sofa.',
-    image: `${IMG}/collections/sustainable.webp`,
+      'The Bagicha Collection by Marquis Manor is inspired by the vibrant charm and tranquility of blooming gardens. With floral patterns, earthy colours, and organic textures, each product encapsulates a sense of nature in full bloom, and takes the natural elements of freshness, warmth and rustic chic to modern spaces.',
+    short: 'Floral patterns, earthy colours and organic textures from blooming gardens.',
+    signature: 'Nature in full bloom.',
+    image: `${IMG}/collections/bagicha.webp`,
   },
   {
     name: 'Circus',
     mood: 'Playful · Theatrical',
     description:
-      'Inspired by the fantastical circus arts, the Circus Collection by Marquis Manor pairs vivid colors, fanciful forms, and dynamic textures to evoke the joy, playfulness, drama, and nostalgia of the big top.',
+      'Inspired by the fantastical circus arts, the Circus Collection by Marquis Manor pairs vivid colors, fanciful forms, and dynamic textures to evoke the joy, playfulness, drama, and nostalgia of the big top! Let the Circus Collection bring a sense of fun, creativity, and theatricality to your space.',
     short: 'Vivid colours, fanciful forms and dynamic textures that bring fun and theatricality to a space.',
     signature: 'The joy of the big top.',
     image: `${IMG}/collections/circus.webp`,
@@ -115,24 +117,76 @@ export const COLLECTIONS: Collection[] = [
     name: 'House of Cards',
     mood: 'Geometric · Bold',
     description:
-      'The House of Cards Collection from Marquis Manor conveys the balance and bold geometric shapes of stacked cards, with strong line work, layered shapes and dynamic patterns.',
+      'The House of Cards Collection from Marquis Manor conveys the balance and bold geometric shapes of stacked cards. With strong line work, layered shapes and dynamic patterns, both the struggle between stability and fragility and the implications of modern architecture through symmetry, gravity, and visual tension are presented.',
     short: 'Strong line work and layered shapes exploring the tension between stability and fragility.',
     signature: 'Symmetry, gravity and visual tension.',
     image: `${IMG}/collections/house-of-cards.webp`,
   },
   {
-    name: 'Mask',
-    mood: 'Mystery · Expression',
+    name: 'Jungle Book',
+    mood: 'Wild · Vibrant',
     description:
-      "Influenced by the mystery associated with cultural masks and hidden identities, Marquis Manor's Mask Collection creates a bold statement with artful details, rich carvings, style in contrast, and mystery.",
-    short: 'Artful details and rich carvings fusing traditional inspiration, symbolism and modern art.',
-    signature: 'The art of disguise.',
-    image: `${IMG}/collections/mask.webp`,
+      'The Jungle Book Collection is inspired by the unblemished beauty and vibrancy of nature. Each piece celebrates wild textures, colors, and vivid patterns that recall the forests, creatures, and journey of the wild. It brings adventure, the feeling of wilderness and storytelling into modern day spaces.',
+    short: 'Wild textures, colours and vivid patterns that recall the forests and creatures of the wild.',
+    signature: 'Signature piece: Egg Center Table.',
+    image: `${IMG}/collections/jungle-book.webp`,
+  },
+  {
+    name: 'Marquis Sustainable',
+    mood: 'Responsible · Timeless',
+    description:
+      'The Marquis Sustainable Collection embraces sustainable living and timeless design. All products are made using responsibly sourced materials and sustainable production methods offering elegance while showing environmental responsibility with style, durability, and awareness, respecting the balance of modern luxury with a greener, more responsible future.',
+    short: 'Responsibly sourced materials and sustainable production, balancing modern luxury with a greener future.',
+    signature: 'Signature piece: Earth Sofa.',
+    image: `${IMG}/collections/sustainable.webp`,
+  },
+  {
+    name: 'Metamorphosis',
+    mood: 'Transformation · Resilience',
+    description:
+      'The Metamorphosis Collection draws from beauty that occurs while fostering transformation and growth. Designed to exhibit evolving shapes, flowing lines, and dynamic textures. Each piece reflects transformation, resilience, and regeneration – mirroring and expressing the essence of nature’s cycles and each person’s evolving story through the artistic design between strength and fragility.',
+    short: 'Evolving shapes, flowing lines and dynamic textures.',
+    signature: 'Between strength and fragility.',
+    image: `${IMG}/collections/metamorphosis.webp`,
+  },
+  {
+    name: 'Misr',
+    mood: 'Regal · Symbolic',
+    description:
+      'The Misr Collection recalls old Egypt’s lasting majesty and huge legacy. Each piece has detailed patterns, regal tones together with symbolic motifs. Every piece does also reflect all of the mystique and artistry with the cultural depth that is of Egyptian civilization and brings historical opulence plus storytelling into contemporary interiors.',
+    short: 'Detailed patterns, regal tones and symbolic motifs from old Egypt.',
+    signature: 'The lasting majesty of old Egypt.',
+    image: `${IMG}/collections/misr.webp`,
+  },
+  {
+    name: 'Ocean',
+    mood: 'Serenity · Sophistication',
+    description:
+      'The Ocean Collection by Marquis Manor draws inspiration from both the mystery and the serene beauty of the sea. Every artwork stirs feelings of serenity, sophistication, and enduring linkage to water marvels of the world. Each piece reflects the calming hues in that they are fluid forms, organic textures of ocean waves, marine life, along with coastal elements.',
+    short: 'Fluid forms and organic textures drawn from ocean waves, marine life and coastal elements.',
+    signature: 'Calming hues of the sea.',
+    image: `${IMG}/collections/ocean.webp`,
   },
 ];
 
-/** Total collections listed on themarquismanor.com/collections. */
-export const COLLECTION_COUNT = 11;
+/** Shown on the home page only; not one of the collections on the official collections page. */
+const MASK: Collection = {
+  name: 'Mask',
+  mood: 'Mystery · Expression',
+  description:
+    "Influenced by the mystery associated with cultural masks and hidden identities, Marquis Manor's Mask Collection creates a bold statement with artful details, rich carvings, style in contrast, and mystery.",
+  short: 'Artful details and rich carvings fusing traditional inspiration, symbolism and modern art.',
+  signature: 'The art of disguise.',
+  image: `${IMG}/collections/mask.webp`,
+};
+
+/** The seven collections in the home page gallery. */
+export const HOME_COLLECTIONS: Collection[] = [
+  ...['Ocean', 'Astronomica', 'Jungle Book', 'Marquis Sustainable', 'Circus', 'House of Cards'].map((name) => COLLECTIONS.find((c) => c.name === name)!),
+  MASK,
+];
+
+export const COLLECTION_COUNT = COLLECTIONS.length;
 
 export type Product = {
   name: string;

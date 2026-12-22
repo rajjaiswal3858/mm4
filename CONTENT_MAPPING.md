@@ -78,12 +78,14 @@ Old paths, plus the official `/about-us` and `/company`, permanently redirect to
 
 ## Collections (`/collections`)
 
+Redesigned 22 Dec 2026. Components: `src/components/collections/`.
+
 | Section | Content | Media |
 | --- | --- | --- |
-| Welcome | "Collections", About page "Inspiration" text | Drive **`bar animation final.mp4`**, re-encoded to 1440×960 H.264 (590 KB, was 11.6 MB) |
-| Particle slideshow | 7 collections: name, mood, description, "Made to order", signature piece (Egg Center Table → Jungle Book and Earth Sofa → Marquis Sustainable, per the product pages) | the 7 collection interiors |
-| Features 1–5 | Company page "Core Values" + in-house studio | Egg Center Table, Drive `Option_2_Bed-Copy-1024x1024` (Jungle Book bedroom) |
-| CTA | "Book an appointment to view our luxury catalogue" | Rossie Chair |
+| Index | "Collections" and the 7 collection names with their moods; each jumps to its section | the 7 collection interiors |
+| One section per collection | name, mood, official description, enquiry button (names the collection in the form), link to the next one | the interior; Crocodile Sofa (Ocean), Egg Center Table (Jungle Book), Earth Sofa (Marquis Sustainable) |
+| From Angel and Bagicha | Wing Console, Angel Center Table, Butterfly Center Table | cut-outs |
+| Invitation | "Book an appointment to view our luxury catalogue" | none |
 
 ## Furniture (`/furniture`)
 

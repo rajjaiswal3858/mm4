@@ -35,6 +35,8 @@ export default function MainHeader() {
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  // Collection the visitor asked about: written into the message field for them.
+  const [topic, setTopic] = useState('');
   const [mounted, setMounted] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [topPosition, setTopPosition] = useState(0);
@@ -63,7 +65,7 @@ export default function MainHeader() {
     const offs = [
       bus.on('header-scrolled', (v: boolean) => setScrolled(v)),
       bus.on('header-dark', (v: boolean) => setDark(v)),
-      bus.on('toggle-form', () => toggleFormRef.current()),
+      bus.on('toggle-form', (collection?: string) => { setTopic(collection ?? ''); toggleFormRef.current(); }),
     ];
     setMounted(true);
     return () => offs.forEach((off) => off());
@@ -187,7 +189,7 @@ export default function MainHeader() {
                     <BaseInput scope={S} style={{ '--l-delay': '2' } as CSSProperties} className="email" cols="4" min name={ENQUIRY.fields.email.label} itsPlaceholder={ENQUIRY.fields.email.placeholder} forID="email_address_pop" inputMode="email" autoComplete="email" stringRules="required|email" stringKey="email" string-input="admission-form[email]" />
                     <BaseInput scope={S} style={{ '--l-delay': '3' } as CSSProperties} className="country" cols="4" min name={ENQUIRY.fields.phone.label} itsPlaceholder={ENQUIRY.fields.phone.placeholder} forID="phone_pop" inputMode="tel" autoComplete="tel" stringRules="required|min:6" stringKey="phone" string-input="admission-form[phone]" />
                     <BaseInput scope={S} style={{ '--l-delay': '4' } as CSSProperties} className="city" cols="4" min name={ENQUIRY.fields.city.label} itsPlaceholder={ENQUIRY.fields.city.placeholder} forID="city_pop" autoComplete="address-level2" stringRules="required" stringKey="city" string-input="admission-form[city]" />
-                    <BaseInput scope={S} style={{ '--l-delay': '5' } as CSSProperties} className="tta" cols="6" min name={`${ENQUIRY.fields.message.l1} ${ENQUIRY.fields.message.l2}`} isTextarea itsPlaceholder={ENQUIRY.fields.message.placeholder} forID="message_pop" stringRules="required|min:10" stringKey="message" string-input="admission-form[message]" />
+                    <BaseInput scope={S} style={{ '--l-delay': '5' } as CSSProperties} className="tta" initial={topic && `I would like to know more about the ${topic} collection.`} cols="6" min name={`${ENQUIRY.fields.message.l1} ${ENQUIRY.fields.message.l2}`} isTextarea itsPlaceholder={ENQUIRY.fields.message.placeholder} forID="message_pop" stringRules="required|min:10" stringKey="message" string-input="admission-form[message]" />
                     <div className="agreement checkbox-wrap -m" string-input="admission-form[agreement]" style={{ '--l-delay': '6' } as CSSProperties} {...V}>
                       <input ref={checkboxRef} type="checkbox" name="" id="agreement_pop" string-input="checked" {...V} />
                       <span className="checkmark" {...V} />

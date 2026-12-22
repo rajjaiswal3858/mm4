@@ -19,8 +19,16 @@ const pageHydrated = new Promise<void>((r) => (resolvePageHydrated = r));
 export const markPageHydrated = () => resolvePageHydrated();
 let instance: StringTuneInstance | null = null;
 
+// While an overlay is open StringTune's "disable" scroll mode cancels scrolling keys on `window`, even
+// when they are typed into a field, so spaces went missing from the appointment form. Keep keystrokes
+// aimed at a field from reaching it (React's own handlers have already run at this point).
+const keepTyping = (e: KeyboardEvent) => {
+  if (e.target instanceof Element && e.target.matches('input, textarea, select')) e.stopPropagation();
+};
+
 export function initStringTune(): Promise<StringTuneInstance> {
   if (readyPromise) return readyPromise;
+  document.addEventListener('keydown', keepTyping);
   readyPromise = pageHydrated.then(() => import('@fiddle-digital/string-tune')).then((m) => {
     const t = m.StringTune.getInstance();
     t.use(m.StringResponsive, { settings: { mobile: { min: 0, max: 1024, enable: true }, desktop: { min: 1025, max: undefined, enable: true } } });

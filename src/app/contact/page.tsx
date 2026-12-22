@@ -1,52 +1,71 @@
 import type { Metadata } from 'next';
-import { Fragment } from 'react';
-import ArticlePage, { A } from '@/components/policy/ArticlePage';
-import EnquiryButton from '@/components/policy/EnquiryButton';
+import { CSSProperties } from 'react';
+import ConciergeForm from '@/components/contact/ConciergeForm';
+import ConciergeLinks from '@/components/contact/ConciergeLinks';
+import MainFooter from '@/components/layout/MainFooter';
 import { pageMeta } from '@/components/policy/pageMeta';
-import { CONTACT, SITE, SOCIAL } from '@/content/marquis';
+import { CONCIERGE, CONTACT, SOCIAL } from '@/content/marquis';
 
 export const metadata: Metadata = pageMeta(
   'Contact',
   'Contact Marquis Manor — experience our bespoke luxury furniture collections by appointment in New Delhi and Dubai.',
 );
 
-// Contact (themarquismanor.com/contact) in the article layout.
+const delay = (s: number) => ({ '--l-delay': String(s) }) as CSSProperties;
+
+// Contact: "The Marquis Concierge" — material swatches, title and enquiry form, then offices and links.
+// Styles: "Contact › Concierge" in app.css.
 export default function ContactPage() {
   return (
-    <ArticlePage id="contact" title="Where Bespoke Luxury Begins">
-      <p className="-m" {...A}>
-        At {SITE.name}, we believe true luxury is personal — crafted through timeless design, tailored furniture, and curated
-        interiors that reflect your vision. Our exclusive collections and iconic creations are available to experience by
-        appointment only.
-      </p>
-      <p className="-m" {...A}>
-        Whether you’re ready to begin your bespoke journey or wish to explore our curated designs, we invite you to connect
-        with us.
-      </p>
-      <div className="mm-article-cta" {...A}>
-        <EnquiryButton />
-      </div>
-      <hr {...A} />
-      <h3 {...A}>{SITE.name} — Curating Exceptional Living, One Iconic Space at a Time.</h3>
-      <p className="-m" {...A}>
-        Email: <a href={`mailto:${CONTACT.email}`} {...A}>{CONTACT.email}</a>
-        <br {...A} />
-        Phone: <a href={`tel:${CONTACT.phone}`} {...A}>{CONTACT.phone}</a>
-      </p>
-      {CONTACT.offices.map((o) => (
-        <Fragment key={o.city}>
-          <hr {...A} />
-          <h3 {...A}>{o.city}</h3>
-          <p className="-m" {...A}>{o.address}</p>
-        </Fragment>
-      ))}
-      <hr {...A} />
-      <h3 {...A}>Connect With Us</h3>
-      <div className="contacts mm-social-list" {...A}>
-        {SOCIAL.map((s) => (
-          <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" {...A}>{s.name}</a>
-        ))}
-      </div>
-    </ArticlePage>
+    <main className="page mm-concierge">
+      <section string="" string-id="concierge" data-header-color="dark">
+        <div className="mm-concierge-main">
+          <div className="swatches -a-to-top" string="" aria-hidden="true">
+            {CONCIERGE.swatches.map((s) => (
+              <figure key={s.key} className={`swatch -${s.key}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.image} alt="" width={s.width} height={s.height} />
+                <figcaption>{s.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="intro -a-to-top" string="" style={delay(0.15)}>
+            <h1>
+              <span>{CONCIERGE.title[0]} </span>
+              <span>{CONCIERGE.title[1]}</span>
+            </h1>
+            <p>{CONCIERGE.subtitle}</p>
+          </div>
+          <div className="panel -a-to-top" string="" style={delay(0.3)}>
+            <ConciergeForm />
+          </div>
+        </div>
+
+        <div className="mm-concierge-details">
+          <div>
+            <h2>Write or call</h2>
+            <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+            <p><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></p>
+          </div>
+          {CONTACT.offices.map((o) => (
+            <div key={o.city}>
+              <h2>{o.city}</h2>
+              <p>{o.address}</p>
+            </div>
+          ))}
+          <div>
+            <h2>Follow</h2>
+            <p className="social">
+              {SOCIAL.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>
+              ))}
+            </p>
+          </div>
+        </div>
+
+        <ConciergeLinks />
+      </section>
+      <MainFooter home id="contact" scope="data-v-9ceb913b" />
+    </main>
   );
 }

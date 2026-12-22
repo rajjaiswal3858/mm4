@@ -111,9 +111,11 @@ Old paths, plus the official `/about-us` and `/company`, permanently redirect to
 | Brief | About page "Journey"; title ring "Grandeur. Artistry. Effortless Panache."; "expand across Australia" | Egg Center Table cut-out, map texture (kept) |
 | Operates | Company page "Our Vision" | — |
 
+**Update, 22 Dec 2026:** `/about` is now "Chronicle of Craft": a three-step timeline with the desk globe, then the official Journey, Inspiration and Craftsmanship texts in full (`ABOUT` in `marquis.ts`). The table above describes the previous version.
+
 ## Contact (`/contact`) and Privacy Policy (`/privacy-policy`)
 
-The Contact page has the official contact copy, e-mail, phone, the New Delhi and Dubai offices, social links and a Book Appointment button.
+The Contact page ("The Marquis Concierge") has material swatches, an enquiry form (opens the visitor's e-mail app), e-mail, phone, the New Delhi and Dubai offices, social links and a link bar. Copy: `CONCIERGE` in `marquis.ts`. Swatches in `public/images/marquis/contact/` are crops of the site's marble and silk textures and of the Wing Console's brass panel.
 The Privacy Policy page has the full official policy text.
 
 ## Decorative design assets kept

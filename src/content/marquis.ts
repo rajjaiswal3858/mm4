@@ -336,3 +336,74 @@ export const ENQUIRY = {
     line2: 'A Marquis Manor designer will be in touch.',
   },
 };
+
+/** Contact page ("The Marquis Concierge"). */
+export const CONCIERGE = {
+  title: ['The Marquis', 'Concierge'],
+  subtitle: 'Our collections and iconic creations are available to experience by appointment only. Tell us what you have in mind.',
+  // Marble and silk are the site's own textures; the brass is the engraved panel of the Wing Console.
+  swatches: [
+    { key: 'marble', label: 'Noir Marble', image: `${IMG}/contact/noir-marble.webp`, width: 640, height: 720 },
+    { key: 'silk', label: 'Raw Silk', image: `${IMG}/contact/raw-silk.webp`, width: 700, height: 722 },
+    { key: 'brass', label: 'Aged Brass', image: `${IMG}/contact/aged-brass.webp`, width: 270, height: 270 },
+  ],
+  fields: { name: 'Name', email: 'Email', phone: 'Phone', city: 'City', message: 'Requirements' },
+  submit: 'Open Enquiry Form',
+  consent: 'Your request opens in your e-mail app, ready to send. See our',
+  links: [
+    { label: 'The Atelier', href: ROUTES.about },
+    { label: 'Collections', href: ROUTES.collections },
+    { label: 'Commissions', href: ROUTES.furniture },
+    { label: 'Private Reserve', href: null }, // opens the appointment form
+  ],
+};
+
+/** About page ("Chronicle of Craft"): three chapters shown as a timeline, then told in full. */
+export const ABOUT = {
+  title: ['Chronicle', 'of', 'Craft'],
+  eyebrow: 'The Marquis Manor Story',
+  lead: 'A story written in limestone, bronze, and timber.',
+  chapters: [
+    {
+      key: 'journey',
+      numeral: 'I',
+      title: 'Journey',
+      short: 'Founded in Dubai to make bespoke furniture for individual tastes.',
+      thumb: { src: `${IMG}/studio/designer.webp`, alt: 'A designer sketching furniture at a studio desk', cutout: false },
+      image: { src: `${IMG}/interiors/living-room.webp`, alt: 'Living room furnished by Marquis Manor' },
+      text: [
+        'Marquis Manor, based in the heart of Dubai, was founded to fulfill a burgeoning demand for unparalleled luxury and unique craftsmanship. Born from the vision of providing bespoke furniture that caters to individual tastes and preferences, Marquis Manor stands as a beacon of customer-centric innovation in the world of luxury interiors.',
+        'At Marquis Manor, we believe in the power of personalization. Imagine a company where you can design your own luxury furniture, selecting from a diverse range of fabrics, woods, colors, and sizes. Our process begins with understanding your unique ideas and needs. From there, our team of professionals meticulously crafts pieces that are nothing short of immaculate and flawless.',
+        'We pride ourselves on our unwavering commitment to excellence. Sourcing premium quality materials from around the globe, we ensure that every creation meets the highest standards of luxury and durability. Our primary goal is to provide you with the best, never settling for average.',
+        'Marquis Manor is more than just a furniture company; it is a gateway to creating your dream living space. Experience the ultimate in personalized luxury and craftsmanship with Marquis Manor, where your vision becomes a reality.',
+      ],
+    },
+    {
+      key: 'inspiration',
+      numeral: 'II',
+      title: 'Inspiration',
+      short: 'Drawn from nature, the majesty of wildlife, and marine life.',
+      thumb: { src: `${IMG}/interiors/jungle-book-bedroom.webp`, alt: 'Bedroom with nature-inspired wall panels', cutout: false },
+      image: { src: `${IMG}/collections/jungle-book.webp`, alt: 'Jungle Book Collection interior' },
+      text: [
+        'At Marquis Manor, we embody the pinnacle of creativity and style, crafting furniture that transforms spaces into works of art. Each piece showcased on our website is meticulously designed, drawing inspiration from the enchanting wonders of nature, the majesty of wildlife, and the serenity of marine life.',
+        'We take immense pride in our unique creations, knowing that every design is exclusive and impossible to find anywhere else. Our artisans pour their hearts into every detail, ensuring that each piece is a masterpiece, reflecting the beauty and harmony of the natural world.',
+        'When you explore our collection, you’ll discover furniture that tells a story, capturing the essence of its inspiration. From the graceful curves of a dolphin’s leap to the furniture inspired by space, our designs are a celebration of nature’s splendor, brought to life through exceptional craftsmanship.',
+        'We believe in offering more than just furniture; we offer a journey into a realm of elegance and sophistication, where every item is a testament to our dedication to excellence.',
+      ],
+    },
+    {
+      key: 'craftsmanship',
+      numeral: 'III',
+      title: 'Craftsmanship',
+      short: 'Sculpted patiently, assembled and refined by hand.',
+      thumb: { src: `${IMG}/cutouts/angel-center-table.webp`, alt: PRODUCTS.angelTable.name, cutout: true },
+      image: { src: `${IMG}/studio/craftsmen.webp`, alt: 'Artisans working timber by hand in a workshop' },
+      text: [
+        'Craftsmanship at Marquis Manor is a manifestation of the noble art and unremitting accuracy. All pieces of furniture are carefully crafted by master artisans who flawlessly combine old knowledge with modern technological skills. Every phase, however, is done with careful consideration, so that the final finishing touches are perfect structure, elegant lines, and eternally classy.',
+        'Only the best materials are chosen, the best woods, the best metals, the richest fabric, the custom-made finishes, all of which are used due to their beauty, durability, and permanence. These are sculpted patiently, assembled and refined by hand leading to a perfect joinery, opulent upholstery and hand-worked detail which radiates silent luxury.',
+        'Luxury is in accuracy and moderation. We do not believe in wastefulness or volume production, we strive for excellence in details. Each curve is carefully designed, each texture premeditated and each finish finished to the utmost degree. Craftsmanship is not merely a talent at Marquis Manor but a trademark of class, eternity and high standards of living.',
+      ],
+    },
+  ],
+};

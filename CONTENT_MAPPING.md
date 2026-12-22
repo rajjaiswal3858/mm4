@@ -89,12 +89,14 @@ Redesigned 22 Dec 2026. Components: `src/components/collections/`.
 
 ## Furniture (`/furniture`)
 
+Redesigned 23 Dec 2026. Components: `src/components/furniture/`.
+
 | Section | Content | Media |
 | --- | --- | --- |
-| Welcome | "Signature Pieces", in-house + customisation text | Drive `living-room-scene-15` (sharp + blurred), `Cam_1_Arch` portrait crop on mobile |
-| Craft (`ObjectsPrinciples`) | About page Craftsmanship text | — |
-| Carousel (`ObjectsSequence`) | Wing Console, Earth Sofa, Egg Center Table, Rossie Chair, with category and collection on the ring | product cut-outs + studio renders; the Wing Console still is the last frame of the Drive video |
-| Origin | Company page "Promise" text | Rossie Chair |
+| Opening | "Signature Pieces", in-house text | Mask collection interior |
+| The pieces | all 9 pieces from `PRODUCTS` with collection, size, materials and an enquiry link (names the piece in the form); filter by type | product cut-outs, or the card photo when there is no cut-out |
+| Craft | About page Craftsmanship text, customisation text | `studio/craftsmen.webp` |
+| Invitation | Company page "Promise" text | none |
 
 ## Team (`/team`)
 

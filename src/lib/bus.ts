@@ -1,6 +1,6 @@
 // Global event bus — equivalent of the original `$globalClass` Nuxt plugin.
 // Events used across the app:
-//   header-scrolled(boolean), header-dark(boolean), toggle-form(collection name?), form-send, form-try-send,
+//   header-scrolled(boolean), header-dark(boolean), toggle-form(what the enquiry is about?), form-send, form-try-send,
 //   show-success-modal(boolean), scroll-stop, scroll-run, page-change, page-change-call
 type Handler = (...args: any[]) => void;
 

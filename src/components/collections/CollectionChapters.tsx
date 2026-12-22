@@ -35,7 +35,7 @@ export default function CollectionChapters() {
               <p className="story">{c.description}</p>
               {!piece && <p className="signature">{c.signature}</p>}
               <div className="act">
-                <BaseButton text="Enquire" big ariaLabelledby={`Enquire about the ${c.name} collection`} onClick={() => bus.emit('toggle-form', c.name)} />
+                <BaseButton text="Enquire" big ariaLabelledby={`Enquire about the ${c.name} collection`} onClick={() => bus.emit('toggle-form', `the ${c.name} collection`)} />
                 <a className="next" href={next ? `#${slug(next.name)}` : '#all-collections'} onClick={jump}>
                   {next ? `Next: ${next.name}` : 'Back to all collections'}
                 </a>

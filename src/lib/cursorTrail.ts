@@ -46,6 +46,7 @@ export function createCursorTrail(opts: Partial<TrailOptions> = {}): TrailContro
   const right = Array.from({ length: n.length }, () => ({ x: 0, y: 0 }));
   let raf = 0, hasPointer = false, alpha = 1, destroyed = false, hidden = false;
   let lastX = 0, lastY = 0, lastT = 0, speed = 0;
+  let still = 0; // frames in a row in which nothing visibly moved
   let curAlpha = -1, curBlend: GlobalCompositeOperation = 'source-over';
   let cBase = '', cEnd = '', aBase = -1, aEnd = -1;
   const rgbA = [0, 0, 0], rgbB = [0, 0, 0];
@@ -84,6 +85,8 @@ export function createCursorTrail(opts: Partial<TrailOptions> = {}): TrailContro
     const s = Math.min(1, v / n.speedMax);
     speed = speed + (s - speed) * n.speedSmoothing;
     lastX = x; lastY = y; lastT = now; target.x = x; target.y = y; alpha = 1;
+    still = 0;
+    schedule();
   };
 
   const onPointer = (e: PointerEvent | MouseEvent) => move(e.clientX, e.clientY);
@@ -174,7 +177,12 @@ export function createCursorTrail(opts: Partial<TrailOptions> = {}): TrailContro
       } else ctx!.fillStyle = c0;
       ctx!.fill();
     }
-    raf = requestAnimationFrame(draw);
+    // Once the ribbon has caught up with the pointer it has shrunk to nothing: stop redrawing this
+    // full-screen layer (it competed with scrolling) until the pointer moves again.
+    const moving = pts.some((p) => Math.abs(p.x - target.x) + Math.abs(p.y - target.y) + Math.abs(p.vx) + Math.abs(p.vy) > 0.05);
+    still = moving ? 0 : still + 1;
+    if (still < 3) raf = requestAnimationFrame(draw);
+    else ctx!.clearRect(0, 0, W, H);
   }
 
   schedule();

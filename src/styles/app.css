@@ -722,3 +722,59 @@ header.-dark .-w > .button.-reverse { background-color: rgba(var(--c-yellow-rgb)
 @media (prefers-reduced-motion: reduce) {
   .mm-col-index .name, .mm-col-index .view { transition: none; }
 }
+
+/* Furniture: opening photo, catalogue, craft, invitation. */
+.mm-furniture { background-color: var(--c-yellow); color: var(--c-black); }
+.mm-furniture section { box-sizing: border-box; }
+.mm-furniture :is(h1, h2, h3) { font-family: var(--font-t-1); font-weight: 400; margin: 0; }
+.mm-furniture :is(p, figure) { margin: 0; }
+.mm-furniture :is(a, button):focus-visible { outline: 2px solid var(--c-brown); outline-offset: 3px; }
+
+.mm-furn-hero { background-color: var(--c-black); color: var(--c-yellow); display: grid; gap: var(--p) var(--g-gap); grid-template-rows: 1fr auto; height: calc(var(--vh, 1vh) * 100); min-height: 32rem; padding: 0 var(--g-margin) var(--h2); position: relative; }
+.mm-furn-hero .photo { height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.mm-furn-hero .photo::after { background: linear-gradient(to bottom, rgba(var(--c-black-rgb), 0.5), transparent 25%, transparent 45%, rgba(var(--c-black-rgb), 0.92)); content: ""; inset: 0; position: absolute; }
+.mm-furn-hero h1 { align-self: end; font-family: var(--font-t-2); font-size: 17vw; line-height: 0.95; position: relative; }
+.mm-furn-hero p { font-size: var(--p); line-height: 1.45; max-width: 20rem; position: relative; }
+
+.mm-furn-list { padding: calc(var(--h0) + var(--h5)) var(--g-margin) var(--h0); }
+.mm-furn-list .top { display: grid; gap: var(--h6); }
+.mm-furn-list h2 { font-size: var(--h1); line-height: 1.05; }
+.mm-furn-list .types { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.mm-furn-list button { background: none; border: 0; border-bottom: 1px solid transparent; color: inherit; cursor: pointer; font-family: var(--font-b-regular); font-size: var(--fs-m); padding: 0.5rem 0; }
+.mm-furn-list .types button[aria-pressed="true"] { border-color: currentColor; color: var(--c-brown); }
+.mm-furn-list ul { display: grid; gap: var(--h2) var(--g-gap); list-style: none; margin: var(--h4) 0 0; padding: 0; }
+.mm-furn-list li { list-style: none; }
+.mm-furn-list li[hidden] { display: none; }
+.mm-furn-list .tile { aspect-ratio: 4 / 3; background-color: #fff; border-radius: 0.4rem; box-sizing: border-box; overflow: hidden; width: 100%; }
+.mm-furn-list .tile.-cut { padding: 9%; }
+.mm-furn-list .tile.-cut img { display: block; height: 100%; object-fit: contain; width: 100%; }
+.mm-furn-list h3 { font-size: var(--h5); line-height: 1.15; margin-top: var(--p); }
+.mm-furn-list li p { font-size: var(--fs-m); line-height: 1.45; margin-top: 0.3rem; }
+.mm-furn-list li .from { color: var(--c-brown); }
+.mm-furn-list li button { border-color: currentColor; margin-top: 0.6rem; padding: 0.4rem 0 0.2rem; }
+
+.mm-furn-craft { align-items: center; background-color: var(--c-black); color: var(--c-yellow); display: grid; }
+.mm-furn-craft .photo { aspect-ratio: 1; width: 100%; }
+.mm-furn-craft > div { padding: var(--h3) var(--g-margin) var(--h1); }
+.mm-furn-craft h2 { font-size: var(--h2); line-height: 1.1; margin-bottom: var(--h5); }
+.mm-furn-craft p { font-size: var(--p); line-height: 1.5; max-width: 32rem; }
+.mm-furn-craft p + p { margin-top: 1em; }
+
+.mm-furn-visit { display: grid; gap: var(--h4); padding: var(--h0) var(--g-margin); }
+.mm-furn-visit p { font-family: var(--font-t-1); font-size: var(--h4); line-height: 1.25; max-width: 38rem; }
+.mm-furn-visit > div { display: flex; flex-wrap: wrap; gap: var(--p); }
+.mm-furn-visit .button { min-width: 10rem; }
+
+@media (hover: hover) { .mm-furn-list button:hover { color: var(--c-brown); } }
+@media (min-width: 640px) { .mm-furn-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .mm-furn-hero { align-items: end; grid-template-columns: 1fr 18rem; grid-template-rows: 1fr; }
+  .mm-furn-hero h1 { font-size: 9.5vw; margin-left: -0.04em; }
+  .mm-furn-hero p { padding-bottom: 0.8rem; }
+  .mm-furn-list .top { align-items: end; grid-template-columns: 1fr auto; }
+  .mm-furn-list ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mm-furn-craft { grid-template-columns: 1fr 1fr; }
+  .mm-furn-craft .photo { aspect-ratio: auto; height: 100%; min-height: 36rem; }
+  .mm-furn-craft > div { padding: var(--h1) calc(var(--g-margin) * 2); }
+  .mm-furn-visit { align-items: center; grid-template-columns: 1fr auto; }
+}

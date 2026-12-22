@@ -339,16 +339,15 @@ export const ENQUIRY = {
 
 /** Contact page ("The Marquis Concierge"). */
 export const CONCIERGE = {
-  title: ['The Marquis', 'Concierge'],
-  subtitle: 'Our collections and iconic creations are available to experience by appointment only. Tell us what you have in mind.',
-  // Marble and silk are the site's own textures; the brass is the engraved panel of the Wing Console.
-  swatches: [
-    { key: 'marble', label: 'Noir Marble', image: `${IMG}/contact/noir-marble.webp`, width: 640, height: 720 },
-    { key: 'silk', label: 'Raw Silk', image: `${IMG}/contact/raw-silk.webp`, width: 700, height: 722 },
-    { key: 'brass', label: 'Aged Brass', image: `${IMG}/contact/aged-brass.webp`, width: 270, height: 270 },
+  title: ['Marquis Manor', 'Concierge'],
+  subtitle: 'Experience our bespoke luxury furniture by appointment in New Delhi and Dubai. Tell us about your space, and a Marquis Manor designer will be in touch.',
+  cards: [
+    { key: 'place', label: 'Experience Centre', alt: 'The Marquis Manor Experience Centre at night', image: `${IMG}/contact/experience-centre.webp`, width: 960, height: 1080 },
+    { key: 'room', label: 'Jungle Book Collection', alt: 'Living room from the Jungle Book collection', image: `${IMG}/contact/jungle-book.webp`, width: 960, height: 960 },
+    { key: 'piece', label: 'Rossie Chair', alt: 'Rossie Chair by Marquis Manor', image: `${IMG}/contact/rossie-chair.webp`, width: 720, height: 882 },
   ],
   fields: { name: 'Name', email: 'Email', phone: 'Phone', city: 'City', message: 'Requirements' },
-  submit: 'Open Enquiry Form',
+  submit: 'Request Appointment',
   consent: 'Your request opens in your e-mail app, ready to send. See our',
   links: [
     { label: 'The Atelier', href: ROUTES.about },

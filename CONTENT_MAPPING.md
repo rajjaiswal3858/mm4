@@ -117,7 +117,7 @@ Redesigned 22 Dec 2026. Components: `src/components/collections/`.
 
 ## Contact (`/contact`) and Privacy Policy (`/privacy-policy`)
 
-The Contact page ("The Marquis Concierge") has material swatches, an enquiry form (opens the visitor's e-mail app), e-mail, phone, the New Delhi and Dubai offices, social links and a link bar. Copy: `CONCIERGE` in `marquis.ts`. Swatches in `public/images/marquis/contact/` are crops of the site's marble and silk textures and of the Wing Console's brass panel.
+The Contact page ("Marquis Manor Concierge") has three photo cards (Experience Centre, Jungle Book Collection, Rossie Chair), an enquiry form (opens the visitor's e-mail app), e-mail, phone, the New Delhi and Dubai offices, social links and a link bar. Copy: `CONCIERGE` in `marquis.ts`. The card photos in `public/images/marquis/contact/` are crops of the site's own photos.
 The Privacy Policy page has the full official policy text.
 
 ## Decorative design assets kept

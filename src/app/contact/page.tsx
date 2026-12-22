@@ -13,18 +13,18 @@ export const metadata: Metadata = pageMeta(
 
 const delay = (s: number) => ({ '--l-delay': String(s) }) as CSSProperties;
 
-// Contact: "The Marquis Concierge" — material swatches, title and enquiry form, then offices and links.
+// Contact: "Marquis Manor Concierge": photo cards, title and enquiry form, then offices and links.
 // Styles: "Contact › Concierge" in app.css.
 export default function ContactPage() {
   return (
     <main className="page mm-concierge">
       <section string="" string-id="concierge" data-header-color="dark">
         <div className="mm-concierge-main">
-          <div className="swatches -a-to-top" string="" aria-hidden="true">
-            {CONCIERGE.swatches.map((s) => (
-              <figure key={s.key} className={`swatch -${s.key}`}>
+          <div className="cards -a-to-top" string="">
+            {CONCIERGE.cards.map((s) => (
+              <figure key={s.key} className={`card -${s.key}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.image} alt="" width={s.width} height={s.height} />
+                <img src={s.image} alt={s.alt} width={s.width} height={s.height} />
                 <figcaption>{s.label}</figcaption>
               </figure>
             ))}

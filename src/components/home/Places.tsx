@@ -35,6 +35,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export default function Places({ scope }: { scope: string }) {
   const [active, setActive] = useState(3);
   const [mobile, setMobile] = useState(false);
+  const controller = useRef<HTMLDivElement>(null);
   const nextBtn = useRef<HTMLButtonElement>(null);
   const prevBtn = useRef<HTMLButtonElement>(null);
   const startRewind = useRef<() => void>(() => {});
@@ -96,11 +97,33 @@ export default function Places({ scope }: { scope: string }) {
   }, []);
 
   useStringTune((st) => {
-    const onActive = (e: { step: number }) => { setActive(e.step); startRewind.current(); };
+    // Each newly shown photo stacks above the previous ones, so quick clicks in either direction keep
+    // fading from what is on screen (the crossfade itself is in app.css).
+    let top = 3;
+    // The photos either side of the current one are painted underneath it ahead of time, so a click never
+    // waits for a decode. This is done once the fade has finished: preparing a photo mid-fade drops frames.
+    let warmTimer = 0;
+    const warm = (step: number, delay: number) => {
+      clearTimeout(warmTimer);
+      warmTimer = window.setTimeout(() => {
+        const n = PLACES.length;
+        Array.from(controller.current?.children ?? []).forEach((el, i) =>
+          el.toggleAttribute('data-warm', i === (step + 1) % n || i === (step - 1 + n) % n));
+      }, delay);
+    };
+    warm(3, 0); // string-active-step
+    const onActive = (e: { step: number }) => {
+      const figure = controller.current?.children[e.step] as HTMLElement | undefined;
+      figure?.style.setProperty('--stack', String(++top));
+      warm(e.step, 1900);
+      setActive(e.step);
+      startRewind.current();
+    };
     const onMobile = (v: boolean) => setMobile(!!v);
     st.on('sequence:active:places-sequencer', onActive);
     st.on('screen:mobile', onMobile);
     return () => {
+      clearTimeout(warmTimer);
       st.off('sequence:active:places-sequencer', onActive);
       st.off('screen:mobile', onMobile);
     };
@@ -142,7 +165,7 @@ export default function Places({ scope }: { scope: string }) {
                   <BaseImage key={c.name} scope={S} decoding="async" fit className={`i i-${i + 1}`} src={c.image} alt={`${c.name} Collection`} string-copy-from="sticky-container" string="sequence" string-sequence-trigger={`places-sequencer[${i + 1}]`} />
                 ))}
               <div className="sequence-container" string-copy-from="sticky-container" {...V}>
-                <div className="sequence-controller" string-copy-from="progress-end" string="sequence" string-entering-duration="places-sequencer[50]" string-leaving-duration="places-sequencer[1500]" string-active-step="places-sequencer[3]" {...V}>
+                <div ref={controller} className="sequence-controller" string-copy-from="progress-end" string="sequence" string-entering-duration="places-sequencer[50]" string-leaving-duration="places-sequencer[1500]" string-active-step="places-sequencer[3]" {...V}>
                   {PLACES.map((p, i) => (
                     <BaseImage key={i} scope={S} fit decoding="async" src={p.src} alt={`${p.name} Collection interior by Marquis Manor`} string="sequence" string-sequence-trigger={`places-sequencer[${i}]`} />
                   ))}

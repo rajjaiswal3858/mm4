@@ -43,6 +43,8 @@ export default function AntiqueGlobe({ className = '' }: { className?: string })
     const root = wrap.current;
     const cv = canvas.current;
     if (!root || !cv) return;
+    // No 3D graphics in this browser: leave the globe out instead of failing.
+    if (!document.createElement('canvas').getContext('webgl2')) { root.style.visibility = 'hidden'; return; }
     let alive = true;
     let cleanup = () => {};
 

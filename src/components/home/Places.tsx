@@ -19,7 +19,7 @@ const REWIND_MS = 450;
 const EPS = 0.001;
 const G = 0.07843;
 
-// The seven collections featured on the official home page, each with its interior render.
+// Seven collections, each with its interior render.
 const PLACES = HOME_COLLECTIONS.map((c) => ({ name: c.name, src: c.image }));
 
 const RELIEF: Partial<ReliefOptions> = {

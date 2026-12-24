@@ -17,13 +17,13 @@ const S = 'data-v-86cabee1';
 const V = { [S]: '' };
 
 // What Marquis Manor does (themarquismanor.com/company + home FAQ).
-const IMG = '/images/marquis/expertise';
+const IMG = '/images/marquis/scenes';
 const ITEMS = [
-  { status: 'Our Expertise', title: 'Bespoke Furniture Design & Manufacturing', description: 'From conceptualization to final flourish, our in-house ateliers produce furniture that embodies distinction, elegance, and personality.', image: `${IMG}/bespoke-design.webp`, isButtonShow: false, buttonContent: '' },
-  { status: 'Our Expertise', title: 'Turnkey Luxury Interiors', description: 'We orchestrate seamless transformations — from bare architectural shells to fully realised, sensory-rich environments.', image: `${IMG}/turnkey-interiors.webp`, isButtonShow: false, buttonContent: '' },
-  { status: 'Craftsmanship', title: 'Made to Order', description: CUSTOMISATION, image: `${IMG}/craftsmanship.webp`, isButtonShow: false, buttonContent: '' },
-  { status: 'Experience Center', title: 'By Appointment Only', description: 'Our exclusive collections and iconic creations are available to experience by appointment only.', image: `${IMG}/experience-center.webp`, isButtonShow: true, buttonContent: ENQUIRY.open },
-  { status: 'Membership', title: 'Exclusive Member Perks', description: 'Members avail exclusive discounts across our site and other big brands they shop at. Membership requires a billing of at least 1 Crore with us.', image: `${IMG}/membership.webp`, isButtonShow: false, buttonContent: '' },
+  { status: 'Our Expertise', title: 'Bespoke Furniture Design & Manufacturing', description: 'From conceptualization to final flourish, our in-house ateliers produce furniture that embodies distinction, elegance, and personality.', image: `${IMG}/vogue-linea-dining.webp`, isButtonShow: false, buttonContent: '' },
+  { status: 'Our Expertise', title: 'Turnkey Luxury Interiors', description: 'We orchestrate seamless transformations — from bare architectural shells to fully realised, sensory-rich environments.', image: `${IMG}/family-lounge.webp`, isButtonShow: false, buttonContent: '' },
+  { status: 'Craftsmanship', title: 'Made to Order', description: CUSTOMISATION, image: `${IMG}/marble-table.webp`, isButtonShow: false, buttonContent: '' },
+  { status: 'Experience Center', title: 'By Appointment Only', description: 'Our exclusive collections and iconic creations are available to experience by appointment only.', image: `${IMG}/foyer.webp`, isButtonShow: true, buttonContent: ENQUIRY.open },
+  { status: 'Membership', title: 'Exclusive Member Perks', description: 'Members avail exclusive discounts across our site and other big brands they shop at. Membership requires a billing of at least 1 Crore with us.', image: `${IMG}/member-lounge.webp`, isButtonShow: false, buttonContent: '' },
 ];
 const N = ITEMS.length;
 const mod = (v: number) => ((v % N) + N) % N;

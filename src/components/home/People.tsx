@@ -21,7 +21,7 @@ export default function People({ scope }: { scope: string }) {
         <span className="window -r" {...V} />
         <div className="arch" string="progress" {...V}>
           <div className="arch-inner" {...V}>
-            <BaseImage scope={S} decoding="async" fit src="/images/marquis/studio/craftsmen.webp" alt="Marquis Manor artisans at work" />
+            <BaseImage scope={S} decoding="async" fit src="/images/marquis/scenes/nova-dining.webp" alt="Dining and living space designed by Marquis Manor" />
           </div>
         </div>
         <p className="-h4 -m-h6 caption" string="split" string-split="line" {...V}>

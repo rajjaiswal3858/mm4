@@ -20,6 +20,8 @@ export const SITE = {
 export const CONTACT = {
   email: 'Info@marquismanor.com',
   phone: '9211499882',
+  /** The number behind "Enquiry Now" on themarquismanor.com. */
+  whatsapp: '919211499882',
   offices: [
     { city: 'New Delhi', address: 'M-92, 1st Floor, GK-1, New Delhi - 110048' },
     {
@@ -27,6 +29,11 @@ export const CONTACT = {
       address: 'Office# 103, Taj Wellington Mews by BNW (Previously known as Dusit Princess Residences), Dubai Marina, Dubai, U.A.E.',
     },
   ],
+  /** The map on themarquismanor.com/contact. */
+  map: {
+    embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.5748815452553!2d77.23366397495398!3d28.55249508771163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce3874204de3d%3A0xe1c338c0155c477e!2sMarquis%20Manor!5e0!3m2!1sen!2sin!4v1796280683814!5m2!1sen!2sin',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=Marquis%20Manor%2C%20M-92%2C%20GK-1%2C%20New%20Delhi%20110048',
+  },
 };
 
 export const SOCIAL = [
@@ -169,8 +176,8 @@ export const COLLECTIONS: Collection[] = [
   },
 ];
 
-/** Shown on the home page only; not one of the collections on the official collections page. */
-const MASK: Collection = {
+/** Not one of the collections on the official collections page, and no longer in the home gallery (no render in Drive). */
+export const MASK: Collection = {
   name: 'Mask',
   mood: 'Mystery · Expression',
   description:
@@ -180,11 +187,23 @@ const MASK: Collection = {
   image: `${IMG}/collections/mask.webp`,
 };
 
+// Every photo is used in one place only: the rooms on the collection pages (collections/page/), in the home
+// gallery (below) and in the header menu (menuPhoto) are all different. See "One place per photo" in CONTENT_MAPPING.md.
+const homeRoom = (name: string, scene: string): Collection => ({ ...COLLECTIONS.find((c) => c.name === name)!, image: `${IMG}/scenes/${scene}.webp` });
+
 /** The seven collections in the home page gallery. */
 export const HOME_COLLECTIONS: Collection[] = [
-  ...['Ocean', 'Astronomica', 'Jungle Book', 'Marquis Sustainable', 'Circus', 'House of Cards'].map((name) => COLLECTIONS.find((c) => c.name === name)!),
-  MASK,
+  homeRoom('Ocean', 'dolphin-chair-dining'),
+  homeRoom('Astronomica', 'halo-chair-lounge'),
+  homeRoom('Jungle Book', 'saddle-chair-lounge'),
+  homeRoom('Marquis Sustainable', 'mask-sofa-lounge'),
+  homeRoom('Circus', 'circus-dining'),
+  homeRoom('House of Cards', 'deck-of-cards-lounge'),
+  homeRoom('Angel', 'wing-chair-lounge'),
 ];
+
+/** Photo of a collection or category in the header menu, in its smallest size. */
+export const menuPhoto = (slug: string) => `/images/sized/960/marquis/scenes/menu-${slug}.webp`;
 
 export const COLLECTION_COUNT = COLLECTIONS.length;
 
@@ -315,6 +334,46 @@ export const PRODUCTS: Record<string, Product> = {
   },
 };
 
+export type Category = {
+  name: string;
+  /** Used in links: /furniture/<slug> (lib/categories.ts). */
+  slug: string;
+  /** Product.category values listed under it. Empty: no piece on the site yet, the page offers an enquiry. */
+  match: string[];
+  children?: Category[];
+};
+
+/** Header menu and filters of the Categories page, in the order of the menu on themarquismanor.com. */
+export const CATEGORIES: Category[] = [
+  {
+    name: 'Chairs',
+    slug: 'chairs',
+    match: ['Chair'],
+    children: [
+      { name: 'Accent Chair', slug: 'accent-chair', match: [] },
+      { name: 'Dining Chair', slug: 'dining-chair', match: [] },
+      { name: 'Easy Chair', slug: 'easy-chair', match: [] },
+      { name: 'High Back Chair', slug: 'high-back-chair', match: [] },
+      { name: 'Sofa Chair', slug: 'sofa-chair', match: [] },
+    ],
+  },
+  {
+    name: 'Table',
+    slug: 'table',
+    match: ['Center Table'],
+    children: [
+      { name: 'Center Table', slug: 'center-table', match: ['Center Table'] },
+      { name: 'Side Table', slug: 'side-table', match: [] },
+      { name: 'Executive Table', slug: 'executive-table', match: [] },
+      { name: 'Dining Table', slug: 'dining-table', match: [] },
+    ],
+  },
+  { name: 'Bar', slug: 'bar', match: [] },
+  { name: 'Bed', slug: 'bed', match: [] },
+  { name: 'Console', slug: 'console', match: ['Console'] },
+  { name: 'Sofa', slug: 'sofa', match: ['Sofa'] },
+];
+
 export const CUSTOMISATION =
   'All types of customisations are available and made to order — including choice of materials, finish, and dimensions.';
 
@@ -395,11 +454,11 @@ export const ENQUIRY = {
 export const CONCIERGE = {
   title: ['Marquis Manor', 'Concierge'],
   subtitle: 'Experience our bespoke luxury furniture by appointment in New Delhi and Dubai. Tell us about your space, and a Marquis Manor designer will be in touch.',
-  cards: [
-    { key: 'place', label: 'Experience Centre', alt: 'The Marquis Manor Experience Centre at night', image: `${IMG}/contact/experience-centre.webp`, width: 960, height: 1080 },
-    { key: 'room', label: 'Jungle Book Collection', alt: 'Living room from the Jungle Book collection', image: `${IMG}/contact/jungle-book.webp`, width: 960, height: 960 },
-    { key: 'piece', label: 'Rossie Chair', alt: 'Rossie Chair by Marquis Manor', image: `${IMG}/contact/rossie-chair.webp`, width: 720, height: 882 },
-  ],
+  /** The drafting table beside the title: the chair takes colour as the form is filled in. */
+  sketch: {
+    note: 'Fill in the form and watch your piece take shape.',
+    plate: { name: ['Commission for', 'Your name'], city: ['Destination', 'Your city'], maker: 'Drawn by' },
+  },
   fields: { name: 'Name', email: 'Email', phone: 'Phone', city: 'City', message: 'Requirements' },
   submit: 'Request Appointment',
   consent: 'Your request opens in your e-mail app, ready to send. See our',
@@ -415,15 +474,21 @@ export const CONCIERGE = {
 export const ABOUT = {
   title: ['Chronicle', 'of', 'Craft'],
   eyebrow: 'The Marquis Manor Story',
-  lead: 'A story written in limestone, bronze, and timber.',
+  lead: 'A story written in limestone, bronze, and timber. Three chapters of unhurried artistry, architectural reverence, and materials transformed by hand.',
   chapters: [
     {
       key: 'journey',
       numeral: 'I',
       title: 'Journey',
+      plate: {
+        name: 'The Journey',
+        heading: ['Founded in Dubai', '& New Delhi'],
+        text: 'Bespoke commissions crafted for noble spaces, establishing a heritage of uncompromising furniture craft.',
+        photo: { src: `${IMG}/about/courtyard.webp`, alt: 'Sunlit courtyard with a stone table and olive trees' },
+      },
       short: 'Founded in Dubai to make bespoke furniture for individual tastes.',
-      thumb: { src: `${IMG}/studio/designer.webp`, alt: 'A designer sketching furniture at a studio desk', cutout: false },
-      image: { src: `${IMG}/interiors/living-room.webp`, alt: 'Living room furnished by Marquis Manor' },
+      thumb: { src: `${IMG}/scenes/blossom-dining.webp`, alt: 'Dining room with a hand-finished console by Marquis Manor', cutout: false },
+      image: { src: `${IMG}/scenes/corner-lounge.webp`, alt: 'Living room furnished by Marquis Manor' },
       text: [
         'Marquis Manor, based in the heart of Dubai, was founded to fulfill a burgeoning demand for unparalleled luxury and unique craftsmanship. Born from the vision of providing bespoke furniture that caters to individual tastes and preferences, Marquis Manor stands as a beacon of customer-centric innovation in the world of luxury interiors.',
         'At Marquis Manor, we believe in the power of personalization. Imagine a company where you can design your own luxury furniture, selecting from a diverse range of fabrics, woods, colors, and sizes. Our process begins with understanding your unique ideas and needs. From there, our team of professionals meticulously crafts pieces that are nothing short of immaculate and flawless.',
@@ -435,9 +500,15 @@ export const ABOUT = {
       key: 'inspiration',
       numeral: 'II',
       title: 'Inspiration',
+      plate: {
+        name: 'Inspiration',
+        heading: ['Nature, Wildlife', '& Architecture'],
+        text: 'Forms drawn from organic majesty, the flow of rivers, and the permanence of structural antiquity.',
+        photo: { src: `${IMG}/about/bedroom.webp`, alt: 'Bedroom in cream and walnut' },
+      },
       short: 'Drawn from nature, the majesty of wildlife, and marine life.',
       thumb: { src: `${IMG}/interiors/jungle-book-bedroom.webp`, alt: 'Bedroom with nature-inspired wall panels', cutout: false },
-      image: { src: `${IMG}/collections/jungle-book.webp`, alt: 'Jungle Book Collection interior' },
+      image: { src: `${IMG}/scenes/pool-bar.webp`, alt: 'Indoor pool and bar with peacock-feather wall panels' },
       text: [
         'At Marquis Manor, we embody the pinnacle of creativity and style, crafting furniture that transforms spaces into works of art. Each piece showcased on our website is meticulously designed, drawing inspiration from the enchanting wonders of nature, the majesty of wildlife, and the serenity of marine life.',
         'We take immense pride in our unique creations, knowing that every design is exclusive and impossible to find anywhere else. Our artisans pour their hearts into every detail, ensuring that each piece is a masterpiece, reflecting the beauty and harmony of the natural world.',
@@ -449,8 +520,14 @@ export const ABOUT = {
       key: 'craftsmanship',
       numeral: 'III',
       title: 'Craftsmanship',
+      plate: {
+        name: 'Craftsmanship',
+        heading: ['Assembled &', 'Refined by Hand'],
+        text: 'Every joint, inlay, and patina shaped patiently across hundreds of hours by master artisans.',
+        photo: { src: `${IMG}/about/dining.webp`, alt: 'Dining room with a timber table' },
+      },
       short: 'Sculpted patiently, assembled and refined by hand.',
-      thumb: { src: `${IMG}/cutouts/angel-center-table.webp`, alt: PRODUCTS.angelTable.name, cutout: true },
+      thumb: { src: `${IMG}/scenes/loopback-dining.webp`, alt: 'Dining table and chairs by Marquis Manor', cutout: false },
       image: { src: `${IMG}/studio/craftsmen.webp`, alt: 'Artisans working timber by hand in a workshop' },
       text: [
         'Craftsmanship at Marquis Manor is a manifestation of the noble art and unremitting accuracy. All pieces of furniture are carefully crafted by master artisans who flawlessly combine old knowledge with modern technological skills. Every phase, however, is done with careful consideration, so that the final finishing touches are perfect structure, elegant lines, and eternally classy.',

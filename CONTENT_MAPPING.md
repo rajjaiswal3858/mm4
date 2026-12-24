@@ -35,9 +35,40 @@ Collection placement follows the file labels in "Selected seen randers", then th
 
 Scene PNGs are saved as JPEG quality 100, 4:4:4, at native pixels. Lossless WebP took about four times as long to decode and left the gallery blank between slides. New product cards are JPEG quality 100 at native pixels; their cut-outs are lossless WebP. The animated Signature Pieces row uses 800px copies (`row/`), drawn at about 130px, because scaling the full-size files on every frame made it stutter. The WebGL slideshow resamples its textures to at most 4096px.
 
+## One place per photo, 25 Dec 2026
+
+No photo is used in two places. The rooms in `public/images/marquis/scenes/` come from "scene render (1).rar" (also in Drive), at their full pixel size, re-encoded as WebP (1.15 GB to 128 MB). File names say where they are used:
+
+| Files | Place |
+| --- | --- |
+| `menu-*` | Header menus (`menuPhoto` in `src/content/marquis.ts`) |
+| `category-*` | Top of the category pages (`scene` in `src/lib/categories.ts`: the piece in the photo) |
+| the others | Home, About and Contact |
+
+The rooms at the top of the collection pages are still those of the Drive folder (`collections/page/`). Exceptions: the logo, background textures, and a product's own photos, which show in lists and on its page. Exact repeats in product galleries are left out by `npm run catalogue`.
+
+## Collections and products from the live shop, 24 Dec 2026
+
+`npm run catalogue` (`scripts/import-catalogue.mjs`) copies the products of themarquismanor.com, with their text unchanged, into `src/content/catalogue.json` and their original photos into `public/catalogue/`.
+
+| Page | Content |
+| --- | --- |
+| `/collections` | Cut-outs of the live page's cover photos (`public/catalogue/covers/`, made by hand, not by the script). Ocean uses the 4000px photo of the same Dolphin Chair. |
+| `/collections/<name>` | Drive room photo, official story, the pieces and a category filter |
+| `/furniture` | One card per main category of the live site; the piece on it is cut out from its live photo (`covers/category-*.webp`, made by hand), and the hover text is that piece's live description |
+| `/furniture/<category>` | The pieces of a category or kind, with links to the others (`src/lib/categories.ts`) |
+| `/product/<slug>` | Same text and photos as the live product page |
+
+Guests see the pieces on the live site's own guest list; the others need the members code. It is checked on the server (`src/lib/members.ts`). Set the `MEMBERS_CODE` environment variable to change it.
+
+## Collections page redesign, 24 Dec 2026
+
+The page is now a catalogue of cards (`src/components/collections/CollectionsCatalogue.tsx`). Its photos come from the Drive folder `1-xg-k0_O5duCxYzCOl5U78elZVXuXbIX`, one per collection, matched by file name ("Angle collection" = Angel).
+They are WebP copies, at most 4096px wide, in `public/images/marquis/collections/page/`. The header menu and the home gallery use them too. In the gallery, Angel took the place of Mask, which has no render in that folder.
+
 ## Collections page, 23 Dec 2026
 
-The page lists the 11 collections of themarquismanor.com/collections, in that order, with the full official text. Mask is not one of them; it stays in the home gallery only (`HOME_COLLECTIONS`).
+The page lists the 11 collections of themarquismanor.com/collections, in that order, with the full official text. Mask is not one of them.
 New photos come from `scene render.rar`. Each shows a piece that the official shop tags with that collection.
 
 | Collection | Render |
@@ -68,8 +99,9 @@ Old paths, plus the official `/about-us` and `/company`, permanently redirect to
 | --- | --- | --- |
 | Logo (header, footer, page transition) | "The Marquis Manor" + "Luxury Furniture Group" (tagline from the official logo) | — |
 | Bottom badge | "MARQUIS MANOR" wordmark (sprite symbol `#ip`) | — |
-| Header | Collections · Furniture · Enquire Now · Menu | — |
-| Menu | Home, Collections, Furniture, About, Contact, Team | Rossie Chair cut-out |
+| Header | Collections · Categories · Enquire Now · Menu | — |
+| Menu | Home, Collections, Categories, About, Contact, Team | Rossie Chair cut-out |
+| Header menus | Collections (all 11) and Categories (Chairs, Table, Bar, Bed, Console, Sofa, with kinds of chair and table), as on themarquismanor.com. `CATEGORIES` in `src/content/marquis.ts`, `src/components/layout/HeaderNav.tsx` | Collection renders, product cut-outs, bar and bedroom interiors |
 | Appointment form (popup + home section) | Official "Book An Appointment" form: name, email, phone, city, requirements | admission textures (kept) |
 | Form submit | Validated, then opens the visitor's e-mail app addressed to Info@marquismanor.com with the request filled in (the site has no server; `src/lib/enquiry.ts`) | — |
 | Footer | Social links (Instagram, Facebook, Pinterest, X, Threads, YouTube, LinkedIn), e-mail, phone, Privacy Policy, "Marquis Manor Promise" text | MM monogram, Rossie Chair cut-out |
@@ -145,3 +177,13 @@ These are neutral textures that are not Obsidian Assembly content: the black-mar
 * **Step Console** (Drive `blue-console-1.webp`) has a slatted backdrop baked into the render, so it can't be cut out cleanly. The studio render is in `public/images/marquis/products/` but isn't placed on a page. **Buckle Center Table** has a cut-out-unfriendly reflective floor; its render is also available but not placed.
 * The official site has no Mask collection page. Its text comes from the home page.
 * Official spelling inconsistencies ("Marquise Manor", "themarquisemanor.com") were normalised to "Marquis Manor" and themarquismanor.com.
+
+## Contact page additions, 25 Dec 2026
+
+The Google map and the two floating buttons (Quick Enquiry Form; Enquiry Now, WhatsApp +91 92114 99882) come from themarquismanor.com/contact. `CONTACT.map` and `CONTACT.whatsapp` in `src/content/marquis.ts`, `src/components/contact/QuickEnquiry.tsx`.
+
+The three photo cards beside the contact form were replaced by a line-drawn chair (`src/components/contact/ConciergeSketch.tsx`; words: `CONCIERGE.sketch`).
+
+About page opening: the stepped timeline and globe were replaced by a turning dial (`src/components/about/AboutDial.tsx`); same words and photos, from `ABOUT` in `src/content/marquis.ts`. `AboutLedger.tsx` is no longer used.
+
+About page opening, final version: three drawing sheets (`src/components/about/AboutPlates.tsx`). Words and photos (`plate` in `ABOUT`, `public/images/marquis/about/`) come from the mockups the owner supplied, not from themarquismanor.com. `AboutDial.tsx` is no longer used.

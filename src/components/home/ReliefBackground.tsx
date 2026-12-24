@@ -29,8 +29,11 @@ export default function ReliefBackground({
     let fx: DynamicReliefLampEffect | null = null;
     try {
       fx = new DynamicReliefLampEffect(canvas.current, { ...options, autoResize: false });
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // No WebGL in this browser: a still, dimmed wall stands in for the lamp-lit one.
+      const el = wrap.current;
+      el.style.background = `linear-gradient(rgba(21, 20, 21, 0.72), rgba(21, 20, 21, 0.72)), url("${imageSrc}") center / cover`;
+      canvas.current.style.display = 'none';
       return;
     }
     fx.setImage(imageSrc);

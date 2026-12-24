@@ -23,7 +23,7 @@ export default function Connection() {
     <>
       <div ref={figure} className="connection-figure" string="progress" string-key="--connection-progress" string-self-disable="" string-id="connection-figure" string-exit-el="top" string-offset-top="0%" string-easing="cubic-bezier(0.5,.5,0.4,0.8)" {...V}>
         <div className="-w" data-header-color="light" string="" string-repeat="" string-id="connection-bg" string-enter-vp="top" {...V}>
-          <BaseImage scope={S} fit src="/images/marquis/expertise/turnkey-interiors.webp" alt="Living room furnished by Marquis Manor" string="progress" />
+          <BaseImage scope={S} fit src="/images/marquis/scenes/salon.webp" alt="Living room furnished by Marquis Manor" string="progress" />
           <svg className="connection-path" viewBox="0 0 1420 1080" preserveAspectRatio="none" {...V}>
             <linearGradient id="connection-path-gradient" x1="0" y1="0" x2="1" y2="1" {...V}>
               <stop offset="0" stopColor="#7b513660" {...V} />
@@ -57,7 +57,7 @@ export default function Connection() {
             <p className="caption c-2 -h4 -m-h5" string="split" string-split="line" {...V}>
               {' Only the best materials are chosen — the best woods, the best metals, the richest fabrics — for their beauty, durability, and permanence. '}
             </p>
-            <BaseImage scope={S} src="/images/marquis/figures/rossie-chair.webp" alt={PRODUCTS.rossieChair.name} className="" />
+            <BaseImage scope={S} src="/images/marquis/figures/booster-side-table.webp" alt="Booster Side Table" className="" />
           </GridRow>
         </section>
       </div>

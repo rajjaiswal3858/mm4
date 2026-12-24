@@ -56,8 +56,8 @@ export function PeopleAbout() {
     <section className="c-about" string="" string-repeat="" string-id="people-about" string-enter-vp="top" data-header-color="light" data-v-59f76b32="" data-v-24d6f4e3="">
       <span className="underlay" data-v-24d6f4e3="" />
       <div className="-w" string="progress" data-v-24d6f4e3="" data-v-e764b164="">
-        <div className="stone mm-spotlight -rossie-chair" string="spotlight" data-v-24d6f4e3="">
-          <img src="/images/marquis/spotlight/rossie-chair.webp" alt={PRODUCTS.rossieChair.name} data-v-24d6f4e3="" />
+        <div className="stone mm-spotlight -moon-chair" string="spotlight" data-v-24d6f4e3="">
+          <img src="/images/marquis/spotlight/moon-chair.webp" alt="Moon High Back Chair" data-v-24d6f4e3="" />
           {!mobile && <span className="hover-1" data-v-24d6f4e3="" />}
           {!mobile && <span className="hover-2" data-v-24d6f4e3="" />}
         </div>

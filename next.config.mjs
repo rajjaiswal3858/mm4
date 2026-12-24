@@ -9,7 +9,7 @@ const nextConfig = {
   // Files in /public get no browser caching by default. Names are not hashed, so keep them a day and
   // refresh in the background for a month after that.
   async headers() {
-    return ['images', 'models', 'videos', 'fonts'].map((dir) => ({
+    return ['images', 'catalogue', 'models', 'videos', 'fonts'].map((dir) => ({
       source: `/${dir}/:path*`,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }],
     }));

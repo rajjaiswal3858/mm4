@@ -4,7 +4,7 @@
 // passes links to the other categories instead (children). Guests see the open ones; the members-only ones
 // follow in the same grid as blurred cards: they finish the last row of open pieces, then fill one row more
 // (two on phones), which carries the button that asks for the members code.
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { bus } from '@/lib/bus';
 import MembersForm from './MembersForm';
 import PieceCard from './PieceCard';
@@ -31,6 +31,23 @@ export default function CollectionPieces({ title, pieces, teasers, categories, c
   const blurred = locked.length ? (cols - (shown.length % cols)) % cols + (cols === 2 ? 4 : cols) : 0;
   const rows = (shown.length + blurred) / cols;
 
+  // Cards rise into place as they come on screen, one after the other within a row (app.css: mm-rise).
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        const card = e.target as HTMLElement;
+        card.style.setProperty('--d', `${Math.min(i, 7) * 0.08}s`);
+        card.classList.add('-in');
+        io.unobserve(card);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    // --n: the card's place in the grid, for the light that travels from card to card.
+    list.current!.querySelectorAll<HTMLElement>('.mm-piece').forEach((card, n) => card.style.setProperty('--n', String(n)));
+    list.current!.querySelectorAll('.mm-piece:not(.-in)').forEach((card) => io.observe(card));
+    return () => io.disconnect();
+  }, [category, shown.length, blurred]);
+
   return (
     <div id={id} tabIndex={id ? -1 : undefined} className="mm-pieces">
       <ProductCodeSearch />
@@ -48,9 +65,10 @@ export default function CollectionPieces({ title, pieces, teasers, categories, c
           ))}
         </div>
       </div>}
-      <div className="list">
+      {/* --px, --py: the pointer, for the gold light that follows it behind the cards. */}
+      <div className="list" onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--px', `${e.clientX - box.left}px`); e.currentTarget.style.setProperty('--py', `${e.clientY - box.top}px`); }}>
         <p className="mm-sr" aria-live="polite">{shown.length} {shown.length === 1 ? 'piece' : 'pieces'} shown</p>
-        <ul>
+        <ul ref={list}>
           {shown.map((p) => <PieceCard key={p.slug} piece={p} />)}
           {/* The smudges are repeated when there are fewer members-only pieces than cards to fill. */}
           {Array.from({ length: blurred }, (_, i) => locked[i % locked.length]).map((t, i) => (

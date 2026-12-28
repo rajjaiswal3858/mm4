@@ -1061,6 +1061,57 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-pieces .mm-piece.-locked .shot img { filter: blur(10px); scale: 1.1; }
 .mm-pieces .ask { align-items: center; display: flex; flex-direction: column; gap: 1rem; grid-column: 1 / -1; inset: 0; justify-content: center; padding: 1rem; position: absolute; text-align: center; z-index: 3; }
 .mm-pieces .ask p { background-color: var(--c-black); border-radius: 0.5rem; font-family: var(--font-t-1); font-size: var(--h5); line-height: 1.2; padding: 0.6rem 1.2rem; }
+/* Piece cards in motion. The piece stays the subject: its card rises into place, lifts under the pointer inside a
+   gold ring while light crosses the photo, and a gold arrow marks it as the way in. */
+.mm-pieces .list .mm-piece { opacity: 0; }
+.mm-pieces .list .mm-piece.-in { animation: mm-rise 0.9s var(--f-cubic) var(--d, 0s) backwards; opacity: 1; }
+.mm-pieces .list .mm-piece.-locked.-in { opacity: 0.5; }
+@keyframes mm-rise { from { opacity: 0; scale: 0.96; translate: 0 2.2rem; } }
+.mm-piece { transition: box-shadow 0.6s var(--f-cubic), translate 0.6s var(--f-cubic); }
+.mm-piece .shot::after { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 62%); content: ""; inset: 0; pointer-events: none; position: absolute; translate: -110% 0; }
+.mm-piece:not(.-locked)::after { align-items: center; background-color: var(--gold); border-radius: 50%; color: var(--c-black); content: "\2197"; display: flex; font-size: 1rem; height: 2.2rem; justify-content: center; line-height: 1; opacity: 0; pointer-events: none; position: absolute; right: 0.7rem; scale: 0.4; top: 0.7rem; transition: opacity 0.4s var(--f-cubic), scale 0.5s var(--f-cubic); width: 2.2rem; z-index: 1; }
+@media (hover: hover) {
+  .mm-piece:not(.-locked):hover { box-shadow: 0 0 0 2px var(--gold), 0 1.4rem 2.4rem -0.8rem rgba(198, 166, 103, 0.45); translate: 0 -0.5rem; }
+  .mm-piece:not(.-locked):hover .shot::after { transition: translate 1s var(--f-cubic); translate: 110% 0; }
+  .mm-piece:not(.-locked):hover::after { opacity: 1; scale: 1; }
+}
+.mm-piece:has(a:focus-visible)::after { opacity: 1; scale: 1; }
+/* More motion. A light crosses the open pieces one after the other, in a wave through the grid. Under a mouse the card
+   leans towards the pointer with a glare on it, the photo shifts against the lean, a band of gold runs round the
+   card's edge, and a gold light follows the pointer behind the cards. */
+@property --mm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.mm-pieces .list .mm-piece:not(.-locked) .shot::after { animation: mm-sheen 7s var(--f-cubic) calc(var(--n, 0) * 0.3s) infinite; }
+.mm-piece .ring { --mm-a: 0deg; background: conic-gradient(from var(--mm-a), rgba(198, 166, 103, 0) 0deg, #c6a667 70deg, #fff3d2 110deg, #c6a667 150deg, rgba(198, 166, 103, 0) 220deg); border-radius: inherit; inset: 0; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; padding: 3px; pointer-events: none; position: absolute; transition: opacity 0.5s var(--f-cubic); z-index: 1; }
+.mm-piece .glare { background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 65%); border-radius: inherit; inset: 0; mix-blend-mode: soft-light; opacity: 0; pointer-events: none; position: absolute; transition: opacity 0.5s var(--f-cubic); z-index: 1; }
+@keyframes mm-spin { to { --mm-a: 360deg; } }
+@media (hover: hover) {
+  .mm-piece:not(.-locked) { transform: perspective(60rem) rotateX(calc(var(--ry, 0) * -7deg)) rotateY(calc(var(--rx, 0) * 7deg)); transition: box-shadow 0.6s var(--f-cubic), translate 0.6s var(--f-cubic), transform 0.7s var(--f-cubic); }
+  .mm-piece:not(.-locked):hover { transition: box-shadow 0.6s var(--f-cubic), translate 0.6s var(--f-cubic), transform 0.12s linear; z-index: 2; }
+  .mm-pieces .list .mm-piece:not(.-locked):hover .shot::after { animation: none; }
+  .mm-piece:hover .ring { animation: mm-spin 2.4s linear infinite; opacity: 1; }
+  .mm-piece:hover .glare { opacity: 1; }
+  .mm-piece:hover .shot > .back + img { scale: 1.09; translate: calc(var(--rx, 0) * -0.6rem) calc(var(--ry, 0) * -0.6rem); transition: scale 1.2s var(--f-cubic), translate 0.2s linear; }
+  .mm-pieces .list { position: relative; }
+  .mm-pieces .list > ul { z-index: 1; }
+  .mm-pieces .list::before { background: radial-gradient(24rem circle at var(--px, 50%) calc(var(--py, 50%) + 4rem), rgba(198, 166, 103, 0.3), rgba(198, 166, 103, 0) 70%); content: ""; inset: -4rem 0; opacity: 0; pointer-events: none; position: absolute; transition: opacity 0.8s var(--f-cubic); }
+  .mm-pieces .list:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-piece:not(.-locked) { transform: none !important; }
+  .mm-piece .ring, .mm-piece .glare, .mm-pieces .list::before { display: none; }
+}
+/* Members-only cards: light keeps passing over them, one card after the other, and the button breathes in gold. */
+.mm-piece.-locked .shot::after { animation: mm-sheen 3.6s var(--f-cubic) calc(var(--d, 0s) * 4) infinite; }
+@keyframes mm-sheen { 0%, 35% { translate: -110% 0; } 85%, 100% { translate: 110% 0; } }
+.mm-pieces .ask .mm-btn { animation: mm-glow 2.6s ease-out infinite; }
+@keyframes mm-glow { from { box-shadow: 0 0 0 0 rgba(198, 166, 103, 0.65); } to { box-shadow: 0 0 0 1.1rem rgba(198, 166, 103, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-pieces .list .mm-piece, .mm-piece .shot::after, .mm-pieces .ask .mm-btn { animation: none !important; }
+  .mm-pieces .list .mm-piece { opacity: 1; }
+  .mm-pieces .list .mm-piece.-locked { opacity: 0.5; }
+  .mm-piece, .mm-piece::after { transition: none; }
+  .mm-piece .shot::after { display: none; }
+}
 
 .mm-dialog { background-color: var(--c-yellow); border: 0; box-sizing: border-box; color: var(--c-black); margin: auto; max-height: 94dvh; max-width: none; overflow-y: auto; overscroll-behavior: contain; padding: 0; width: min(92vw, 30rem); }
 .mm-dialog::backdrop { background-color: rgba(var(--c-black-rgb), 0.86); }

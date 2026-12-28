@@ -2,8 +2,9 @@
 
 // Collection and category pages › their pieces. A collection is filtered here by category; a category page
 // passes links to the other categories instead (children). Guests see the open ones; the members-only ones
-// follow as blurred cards under a button that asks for the members code.
-import { ReactNode, useState } from 'react';
+// follow in the same grid as blurred cards: they finish the last row of open pieces, then fill one row more
+// (two on phones), which carries the button that asks for the members code.
+import { ReactNode, useEffect, useState } from 'react';
 import { bus } from '@/lib/bus';
 import MembersForm from './MembersForm';
 import PieceCard from './PieceCard';
@@ -17,6 +18,18 @@ export default function CollectionPieces({ title, pieces, teasers, categories, c
   const fits = (p: { categories: string[] }) => !category || p.categories.includes(category);
   const shown = pieces.filter(fits);
   const locked = teasers.filter(fits);
+
+  // Columns of the grid (app.css: 2, 3 from 700px, 4 from 1280px), to end the blurred cards on a full row.
+  const [cols, setCols] = useState(4);
+  useEffect(() => {
+    const queries = [window.matchMedia('(min-width: 700px)'), window.matchMedia('(min-width: 1280px)')];
+    const read = () => setCols(2 + queries.filter((q) => q.matches).length);
+    read();
+    queries.forEach((q) => q.addEventListener('change', read));
+    return () => queries.forEach((q) => q.removeEventListener('change', read));
+  }, []);
+  const blurred = locked.length ? (cols - (shown.length % cols)) % cols + (cols === 2 ? 4 : cols) : 0;
+  const rows = (shown.length + blurred) / cols;
 
   return (
     <div id={id} tabIndex={id ? -1 : undefined} className="mm-pieces">
@@ -37,20 +50,20 @@ export default function CollectionPieces({ title, pieces, teasers, categories, c
       </div>}
       <div className="list">
         <p className="mm-sr" aria-live="polite">{shown.length} {shown.length === 1 ? 'piece' : 'pieces'} shown</p>
-        <ul>{shown.map((p) => <PieceCard key={p.slug} piece={p} />)}</ul>
-        {locked.length > 0 && (
-          <div className="locked">
-            <ul aria-hidden="true">
-              {locked.slice(0, 8).map((t, i) => (
-                <li key={i} className="mm-ticket mm-piece"><div className="shot">{t.blur && <img src={t.blur} alt="" />}</div><div className="info" /></li>
-              ))}
-            </ul>
-            <div className="ask">
+        <ul>
+          {shown.map((p) => <PieceCard key={p.slug} piece={p} />)}
+          {/* The smudges are repeated when there are fewer members-only pieces than cards to fill. */}
+          {Array.from({ length: blurred }, (_, i) => locked[i % locked.length]).map((t, i) => (
+            <li key={`locked-${i}`} className="mm-ticket mm-piece -locked" aria-hidden="true"><div className="shot">{t.blur && <img src={t.blur} alt="" />}</div><div className="info" /></li>
+          ))}
+          {/* Laid over the last row, which is all blurred cards. */}
+          {blurred > 0 && (
+            <li className="ask" style={{ gridRow: rows }}>
               <p>{locked.length} more {locked.length === 1 ? 'piece' : 'pieces'} for members</p>
               <button type="button" className="mm-btn" onClick={dialog.open}>View all products</button>
-            </div>
-          </div>
-        )}
+            </li>
+          )}
+        </ul>
       </div>
 
       <dialog {...dialog.props} className="mm-dialog" aria-labelledby="mm-members-title">

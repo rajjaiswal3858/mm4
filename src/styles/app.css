@@ -1241,7 +1241,7 @@ html.-isolate .mm-quick { visibility: hidden; }
 .mm-wing p { margin: 0; }
 .mm-wing .eyebrow { color: var(--c-brown); font-size: var(--fs-m); letter-spacing: 0.08em; text-transform: uppercase; }
 .mm-wing h2 { font-family: var(--font-t-1); font-size: 8vw; font-weight: 400; line-height: 0.95; margin: 0.6rem 0 0; position: relative; text-transform: uppercase; white-space: nowrap; }
-.mm-wing .stage { aspect-ratio: 2 / 1; margin-top: -2%; max-width: 84rem; position: relative; width: 100%; }
+.mm-wing .stage { aspect-ratio: 2 / 1; margin-top: -1%; max-width: 84rem; position: relative; width: 68%; }
 .mm-wing video { display: block; height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 97%), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent 97%), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; mix-blend-mode: multiply; object-fit: cover; width: 100%; }
 .mm-wing .birds { inset: 0; pointer-events: none; position: absolute; }
 .mm-wing .defs { position: absolute; }
@@ -1257,5 +1257,5 @@ html.-isolate .mm-quick { visibility: hidden; }
 .mm-wing .text div { align-items: center; display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; justify-content: center; }
 .mm-wing .text a { color: inherit; font-size: var(--fs-m); padding: 0.4rem 0; text-underline-offset: 0.3em; }
 .mm-wing :is(a, button):focus-visible { outline: 2px solid var(--c-brown); outline-offset: 3px; }
-@media (max-width: 699px) { .mm-wing { padding-inline: 0; } .mm-wing h2 { font-size: 13vw; } .mm-wing .stage { aspect-ratio: 16 / 9; margin-top: 0; } .mm-wing .text { padding: 0 var(--g-margin); } .mm-wing .bird { left: -1.5rem; top: -1.1rem; width: 3rem; } }
+@media (max-width: 699px) { .mm-wing { padding-inline: 0; } .mm-wing h2 { font-size: 13vw; } .mm-wing .stage { aspect-ratio: 16 / 9; margin-top: 0; width: 100%; } .mm-wing .text { padding: 0 var(--g-margin); } .mm-wing .bird { left: -1.5rem; top: -1.1rem; width: 3rem; } }
 @media (prefers-reduced-motion: reduce) { .mm-wing .birds { display: none; } }

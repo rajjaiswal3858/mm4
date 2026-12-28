@@ -949,14 +949,13 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-ticket .less { grid-template-rows: 1fr; }
 .mm-ticket .more { grid-template-rows: 0fr; opacity: 0; }
 
-.mm-cat .card { aspect-ratio: 1; display: flex; flex-direction: column; }
+.mm-cat .card { aspect-ratio: 1; display: flex; flex-direction: column; min-height: 0; }
 /* Every piece stays inside its card, in the same space and standing on the same line. */
-.mm-cat .stand { flex: 1 1 0; margin: 1.3rem 17% 0.7rem; min-height: 4rem; position: relative; transition: translate 0.7s var(--f-cubic); }
+.mm-cat .stand { flex: 1 1 0; margin: 1.3rem 17% 0.7rem; min-height: 0; position: relative; transition: translate 0.7s var(--f-cubic); }
 .mm-cat .stand img { display: block; inset: 0; position: absolute; filter: drop-shadow(0 0.9rem 0.7rem rgba(var(--c-black-rgb), 0.28)); height: 100%; object-fit: contain; object-position: 50% 100%; width: 100%; }
-/* The text stands in front of the furniture, so the story can rise over it without moving the card. */
-.mm-cat .info { background-color: var(--c-yellow); border-radius: 0 0 var(--round) var(--round); bottom: 0; box-sizing: border-box; left: 0; min-height: var(--text); padding: 0.5rem 1rem 0.9rem; position: absolute; right: 0; }
+/* The text takes its room from the furniture's: as the story opens, the piece is drawn smaller and stays whole. */
+.mm-cat .info { background-color: var(--c-yellow); border-radius: 0 0 var(--round) var(--round); box-sizing: border-box; flex: none; min-height: var(--text); padding: 0.5rem 1rem 0.9rem; position: relative; }
 .mm-cat .card { --text: calc(var(--fs-mm) * 5.8 + var(--h6) * 1.1 + 2rem); }
-.mm-cat .card::after { content: ""; flex: none; height: var(--text); }
 /* The shadow under the furniture fades into the text instead of stopping at its edge. */
 .mm-cat .info::before { background: linear-gradient(to top, var(--c-yellow), rgba(var(--c-yellow-rgb), 0)); bottom: 100%; content: ""; height: 0.9rem; left: 0; pointer-events: none; position: absolute; right: 0; }
 .mm-cat .target { left: 0; outline: none; position: absolute; top: -6.5rem; }
@@ -1040,20 +1039,22 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-pieces .filter button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 @media (hover: hover) { .mm-pieces .filter button:hover { color: var(--gold); } }
 .mm-shelf :is(.list, .related) ul { display: grid; gap: min(var(--p), 0.9rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mm-piece { --name: calc(var(--fs-m) * 2.3 + 1.2rem); aspect-ratio: 1; overflow: hidden; }
-.mm-piece .shot { bottom: var(--name); left: 0; overflow: hidden; position: absolute; right: 0; top: 0; }
+.mm-ticket.mm-piece { --name: calc(var(--fs-m) * 2.3 + 1.2rem); aspect-ratio: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+/* The photo gives way to the description: it is drawn smaller, never covered or cropped. */
+.mm-piece .shot { flex: 1 1 0; min-height: 0; overflow: hidden; position: relative; }
 .mm-piece .shot img { display: block; height: 100%; object-fit: cover; transition: scale 1.2s var(--f-cubic); width: 100%; }
 .mm-piece .shot > .back { inset: 0; overflow: hidden; position: absolute; }
 .mm-piece .back span { bottom: 0; left: 0; overflow: hidden; position: absolute; top: 0; width: 50%; }
 .mm-piece .back span + span { left: 50%; }
 .mm-piece .shot > .back img { filter: blur(6px); height: 104%; left: 0; max-width: none; object-fit: fill; position: absolute; top: -2%; width: 1000%; }
 .mm-piece .shot > .back span + span img { left: auto; right: 0; }
-.mm-piece .shot > .back + img { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); margin: 0 auto; position: relative; width: auto; }
+.mm-piece .shot > .back + img { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); inset: 0; margin: 0 auto; max-width: 100%; object-fit: contain; position: absolute; width: auto; }
 .mm-piece .soon, .mm-gallery .-none { align-items: center; color: var(--c-brown); display: flex; font-size: var(--fs-m); height: 100%; justify-content: center; }
-.mm-piece .info { background-color: var(--c-yellow); bottom: 0; box-sizing: border-box; left: 0; min-height: var(--name); padding: 0.6rem 0.8rem; position: absolute; right: 0; }
+.mm-piece .info { background-color: var(--c-yellow); box-sizing: border-box; flex: none; min-height: var(--name); padding: 0.6rem 0.8rem; position: relative; }
 .mm-piece h3 { align-items: center; display: flex; font-size: var(--fs-m); line-height: 1.15; min-height: 2.3em; }
-.mm-piece .more p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
-@media (hover: hover) { .mm-piece:hover .shot > .back + img { scale: 1.04; } }
+/* Few enough lines to leave the picture a good part of the card; the whole text is on the page behind it. */
+:is(.mm-piece, .mm-cat .card) .more p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.mm-cat .card .more p { -webkit-line-clamp: 4; }
 
 /* Members-only pieces: blurred cards in the same grid, right after the open ones. The ask lies over the last row. */
 .mm-pieces .list ul { position: relative; }
@@ -1077,7 +1078,7 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 }
 .mm-piece:has(a:focus-visible)::after { opacity: 1; scale: 1; }
 /* More motion. A light crosses the open pieces one after the other, in a wave through the grid. Under a mouse the card
-   leans towards the pointer with a glare on it, the photo shifts against the lean, a band of gold runs round the
+   leans towards the pointer with a glare on it, a band of gold runs round the
    card's edge, and a gold light follows the pointer behind the cards. */
 @property --mm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .mm-pieces .list .mm-piece:not(.-locked) .shot::after { animation: mm-sheen 7s var(--f-cubic) calc(var(--n, 0) * 0.3s) infinite; }
@@ -1090,10 +1091,9 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
   .mm-pieces .list .mm-piece:not(.-locked):hover .shot::after { animation: none; }
   .mm-piece:hover .ring { animation: mm-spin 2.4s linear infinite; opacity: 1; }
   .mm-piece:hover .glare { opacity: 1; }
-  .mm-piece:hover .shot > .back + img { scale: 1.09; translate: calc(var(--rx, 0) * -0.6rem) calc(var(--ry, 0) * -0.6rem); transition: scale 1.2s var(--f-cubic), translate 0.2s linear; }
   .mm-pieces .list { position: relative; }
   .mm-pieces .list > ul { z-index: 1; }
-  .mm-pieces .list::before { background: radial-gradient(24rem circle at var(--px, 50%) calc(var(--py, 50%) + 4rem), rgba(198, 166, 103, 0.3), rgba(198, 166, 103, 0) 70%); content: ""; inset: -4rem 0; opacity: 0; pointer-events: none; position: absolute; transition: opacity 0.8s var(--f-cubic); }
+  .mm-pieces .list::before { background: radial-gradient(24rem circle at calc(var(--px, 50%) + 4rem) calc(var(--py, 50%) + 4rem), rgba(198, 166, 103, 0.3), rgba(198, 166, 103, 0) 70%); content: ""; inset: -4rem 0 -4rem -4rem; -webkit-mask: linear-gradient(to right, transparent, #000 4rem), linear-gradient(transparent, #000 4rem, #000 calc(100% - 4rem), transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent, #000 4rem), linear-gradient(transparent, #000 4rem, #000 calc(100% - 4rem), transparent); mask-composite: intersect; opacity: 0; pointer-events: none; position: absolute; transition: opacity 0.8s var(--f-cubic); }
   .mm-pieces .list:hover::before { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1187,7 +1187,6 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 }
 @media (min-width: 1024px) and (max-width: 1439px) { .mm-cat .card { --text: calc(var(--fs-mm) * 7.3 + var(--h6) * 1.1 + 2rem); } }
 @media (min-width: 1280px) {
-  .mm-piece .more p { -webkit-line-clamp: 7; }
   .mm-cat ul { --cols: 4; }
   .mm-shelf :is(.list, .related) ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

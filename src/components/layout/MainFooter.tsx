@@ -36,7 +36,7 @@ export default function MainFooter({ id = 'footer', home = false, scope }: { id?
         </span>
         <nav {...V}>
           <TLink href={ROUTES.collections} className="-h0 -mid-h1 -m-h2 -nl places" string="split" string-split="char" {...V}>Collections</TLink>
-          <TLink href={ROUTES.furniture} className="-h0 -mid-h1 -m-h2 -nl objects" string="split" string-split="char" {...V}>Furniture</TLink>
+          <TLink href={ROUTES.furniture} className="-h0 -mid-h1 -m-h2 -nl objects" string="split" string-split="char" {...V}>Categories</TLink>
           <TLink href={ROUTES.about} className="-h0 -mid-h1 -m-h2 -nl about" string="split" string-split="char" {...V}>About</TLink>
           <TLink href={ROUTES.contact} className="-h0 -mid-h1 -m-h2 -nl contacts" string="split" string-split="char" {...V}>Contact</TLink>
           <TLink href={ROUTES.team} className="-h0 -mid-h1 -m-h2 -nl people" string="split" string-split="char" {...V}>Team</TLink>

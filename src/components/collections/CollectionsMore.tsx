@@ -11,7 +11,7 @@ export default function CollectionsMore() {
       <div className="visit">
         <p>Book an appointment to view our luxury catalogue.</p>
         <BaseButton text={ENQUIRY.open} big onClick={() => bus.emit('toggle-form')} />
-        <BaseButton text="View Furniture" routeurl={ROUTES.furniture} big secondary />
+        <BaseButton text="View Categories" routeurl={ROUTES.furniture} big secondary />
       </div>
     </section>
   );

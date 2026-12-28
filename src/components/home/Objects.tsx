@@ -271,7 +271,7 @@ export default function Objects({ scope }: { scope: string }) {
               </p>
             )}
             <div className="button-wrap -a-to-bottom" {...V}>
-              <BaseButton text="Explore Furniture" big routeurl={ROUTES.furniture} />
+              <BaseButton text="Explore Categories" big routeurl={ROUTES.furniture} />
             </div>
             <div className="sequesnce-nav" string-copy-from="sticky-container" {...V}>
               <KeyedTransition

@@ -3,7 +3,7 @@
 // Port of MainHeader.vue (scope data-v-81ce8483): fixed header, fullscreen navigation menu and
 // the "Book an Appointment" request form (both teleported to the end of #ImaginePossible).
 import { usePathname } from 'next/navigation';
-import { CSSProperties, useEffect, useRef, useState } from 'react';
+import { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ENQUIRY, ROUTES, SITE } from '@/content/marquis';
 import { bus } from '@/lib/bus';
@@ -14,6 +14,7 @@ import VTransition from '../app/VTransition';
 import BaseButton from '../base/BaseButton';
 import BaseInput from '../base/BaseInput';
 import { BaseImage, GridRow } from '../base/Base';
+import { HeaderPanel, MenuList, NavKey } from './HeaderNav';
 
 const S = 'data-v-81ce8483';
 const V = { [S]: '' };
@@ -40,6 +41,10 @@ export default function MainHeader() {
   const [mounted, setMounted] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [topPosition, setTopPosition] = useState(0);
+  // Collections / Categories: the panel under the header (desktop) and the list in the full-screen menu (phones).
+  const [panel, setPanel] = useState<NavKey | null>(null);
+  const [list, setList] = useState<NavKey | null>(null);
+  const panelTimer = useRef(0);
   const checkboxRef = useRef<HTMLInputElement>(null);
   const successShown = useRef(false);
   const formOpenRef = useRef(formOpen);
@@ -51,10 +56,13 @@ export default function MainHeader() {
     else { html.classList.remove('-isolate'); bus.emit('scroll-run'); }
   };
   const toggleMenu = () => {
+    setPanel(null);
+    if (!menuOpen) setList(null);
     setTopPosition(window.scrollY);
     setMenuOpen((v) => { isolate(!v); return !v; });
   };
   const toggleForm = () => {
+    setPanel(null);
     setTopPosition(window.scrollY);
     setFormOpen((v) => { isolate(!v); return !v; });
   };
@@ -89,12 +97,68 @@ export default function MainHeader() {
     };
   });
 
+  // A short delay before opening or closing, so crossing the header does not flash the panel.
+  const showPanel = (next: NavKey | null, wait: number) => {
+    window.clearTimeout(panelTimer.current);
+    panelTimer.current = window.setTimeout(() => setPanel(next), wait);
+  };
+  const closePanel = () => showPanel(null, 0);
+  useEffect(() => () => window.clearTimeout(panelTimer.current), []);
+
+  const triggerOf = (t: EventTarget): NavKey | null =>
+    !(t instanceof Element) ? null : t.closest('.button.places') ? 'collections' : t.closest('.button.objects') ? 'categories' : null;
+  const onHeaderOver = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse' || mobile || menuOpen || formOpen) return;
+    const key = triggerOf(e.target);
+    if (key) showPanel(key, panel ? 60 : 120);
+    else if ((e.target as Element).closest('.mm-nav')) window.clearTimeout(panelTimer.current);
+    else showPanel(null, 250);
+  };
+  // Touch screens have no hover: the first tap opens the panel, the second follows the link.
+  const touched = useRef(false);
+  const onTrigger = (key: NavKey) => (e: MouseEvent) => {
+    if (touched.current && panel !== key) { e.preventDefault(); showPanel(key, 0); }
+    else closePanel();
+  };
+  useEffect(() => {
+    if (!panel) return;
+    const outside = (e: globalThis.PointerEvent) => { if (!(e.target as Element).closest?.('header')) setPanel(null); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [panel]);
+  // Keyboard: Arrow Down on the button opens its panel and enters it, Escape returns to the button.
+  const onHeaderKey = (e: KeyboardEvent<HTMLElement>) => {
+    const header = e.currentTarget;
+    const key = triggerOf(e.target);
+    if (e.key === 'ArrowDown' && key) {
+      e.preventDefault();
+      showPanel(key, 0);
+      window.setTimeout(() => header.querySelector<HTMLElement>(`.mm-nav .-${key} a`)?.focus(), 80);
+    } else if (e.key === 'Escape' && panel) {
+      header.querySelector<HTMLElement>(panel === 'collections' ? '.button.places' : '.button.objects')?.focus();
+      closePanel();
+    }
+  };
+  const openList = (key: NavKey) => (e: MouseEvent) => {
+    if (mobile) { e.preventDefault(); setList(key); }
+    else toggleMenu();
+  };
+
   const headerCls = [scrolled && '-scrolled', dark && '-dark', (menuOpen || formOpen) && '-hidden'].filter(Boolean).join(' ');
   const portal = mounted ? document.getElementById('ImaginePossible') : null;
 
   return (
     <>
-      <header className={headerCls} {...V}>
+      <header
+        className={headerCls}
+        onPointerDownCapture={(e) => { touched.current = e.pointerType !== 'mouse'; }}
+        onKeyDownCapture={() => { touched.current = false; }}
+        onPointerOver={onHeaderOver}
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') showPanel(null, 250); }}
+        onKeyDown={onHeaderKey}
+        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closePanel(); }}
+        {...V}
+      >
         <GridRow scope={S}>
           {pathname === '/' ? (
             <a href="/" className="-nl" {...V}>
@@ -105,9 +169,9 @@ export default function MainHeader() {
               <Logo />
             </TLink>
           )}
-          {!mobile && <BaseButton extraClass="places" text="Collections" reverse routeurl={ROUTES.collections} />}
+          {!mobile && <BaseButton extraClass="places" text="Collections" reverse routeurl={ROUTES.collections} expanded={panel === 'collections'} onClick={onTrigger('collections')}><i className="mm-caret" /></BaseButton>}
           {!mobile && <span className="sep" {...V} />}
-          {!mobile && <BaseButton extraClass="objects" text="Furniture" reverse routeurl={ROUTES.furniture} />}
+          {!mobile && <BaseButton extraClass="objects" text="Categories" reverse routeurl={ROUTES.furniture} expanded={panel === 'categories'} onClick={onTrigger('categories')}><i className="mm-caret" /></BaseButton>}
           <BaseButton extraClass="request" text={ENQUIRY.headerButton} reverse onClick={() => bus.emit('toggle-form')} />
           <div className="menu-wrap" {...V}>
             <BaseButton extraClass="menu" text="Menu" onClick={toggleMenu}>
@@ -115,6 +179,7 @@ export default function MainHeader() {
             </BaseButton>
           </div>
         </GridRow>
+        {!mobile && <HeaderPanel open={panel} onPick={closePanel} />}
       </header>
 
       {portal &&
@@ -122,7 +187,7 @@ export default function MainHeader() {
           <VTransition show={menuOpen} name="-t-menu" duration={{ enter: 2100, leave: 1500 }}>
             <div className="full-screen-menu" string-isolation="" style={{ '--top-position': String(topPosition) } as CSSProperties} {...V}>
               <span className="overlay" onClick={toggleMenu} {...V} />
-              <div className="oy" {...V}>
+              <div className={list ? 'oy mm-listing' : 'oy'} {...V}>
                 <GridRow scope={S}>
                   <button className="button-close" onClick={toggleMenu} {...V}>
                     <span className="-h2 -m-h4" {...V}>Close</span>
@@ -133,7 +198,7 @@ export default function MainHeader() {
                   </div>
                   <nav {...V}>
                     <div className="guy" {...V}>
-                      <BaseImage scope={S} src="/images/marquis/figures/rossie-chair.webp" alt="Rossie Chair by Marquis Manor" />
+                      <BaseImage scope={S} src="/images/marquis/figures/halo-dining-chair.webp" alt="Halo Dining Chair by Marquis Manor" />
                       <span className="-h5 -m-hp" string="split" string-split="char[random(0,10)]" {...V}>Navigation</span>
                     </div>
                     {mobile && (
@@ -141,11 +206,11 @@ export default function MainHeader() {
                         Home
                       </TLink>
                     )}
-                    <TLink className="-h0 -mid-h1 -m-h2 -nl places" style={{ '--l-delay': '1' } as CSSProperties} href={ROUTES.collections} string="split" string-split="char" onClick={toggleMenu} {...V}>
+                    <TLink className="-h0 -mid-h1 -m-h2 -nl places" style={{ '--l-delay': '1' } as CSSProperties} href={ROUTES.collections} string="split" string-split="char" onClick={openList('collections')} {...V}>
                       Collections
                     </TLink>
-                    <TLink className="-h0 -mid-h1 -m-h2 -nl objects" style={{ '--l-delay': '2' } as CSSProperties} href={ROUTES.furniture} string="split" string-split="char" onClick={toggleMenu} {...V}>
-                      Furniture
+                    <TLink className="-h0 -mid-h1 -m-h2 -nl objects" style={{ '--l-delay': '2' } as CSSProperties} href={ROUTES.furniture} string="split" string-split="char" onClick={openList('categories')} {...V}>
+                      Categories
                     </TLink>
                     <TLink className="-h0 -mid-h1 -m-h2 -nl about" style={{ '--l-delay': '3' } as CSSProperties} href={ROUTES.about} string="split" string-split="char" onClick={toggleMenu} {...V}>
                       About
@@ -158,6 +223,7 @@ export default function MainHeader() {
                     </TLink>
                   </nav>
                 </GridRow>
+                {list && <MenuList key={list} menu={list} onBack={() => setList(null)} onPick={toggleMenu} />}
               </div>
             </div>
           </VTransition>,
@@ -177,7 +243,7 @@ export default function MainHeader() {
                   <span className="close" onClick={toggleForm} {...V} />
                   <div className="underlay" {...V}>
                     <div {...V}>
-                      <BaseImage scope={S} fit className="i-c i-1" src="/images/main/admission-1.webp" alt="" string="sequence" string-sequence-trigger="admission-sequencer[0]" />
+                      <BaseImage scope={S} fit className="i-c i-1" src="/images/about/w-bg.webp" alt="" string="sequence" string-sequence-trigger="admission-sequencer[0]" />
                     </div>
                   </div>
                   <form action="" string="form" string-id="admission-form-header" onSubmit={(e) => e.preventDefault()} {...V}>

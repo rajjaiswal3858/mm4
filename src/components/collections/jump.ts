@@ -10,4 +10,4 @@ export function jump(e: MouseEvent<HTMLAnchorElement>) {
   el.focus({ preventScroll: true });
 }
 
-export const slug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
+export { slug } from './slug';

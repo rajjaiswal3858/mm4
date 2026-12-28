@@ -1,36 +1,35 @@
 import type { Metadata } from 'next';
-import { BaseImage } from '@/components/base/Base';
-import FurnitureCatalogue from '@/components/furniture/FurnitureCatalogue';
-import FurnitureVisit from '@/components/furniture/FurnitureVisit';
+import CardCatalogue from '@/components/catalogue/CardCatalogue';
 import MainFooter from '@/components/layout/MainFooter';
 import { pageMeta } from '@/components/policy/pageMeta';
-import { CUSTOMISATION } from '@/content/marquis';
+import { ROUTES } from '@/content/marquis';
+import { findProduct } from '@/lib/catalogue';
+import { CATEGORY_TREE, categorySize, coverUrl } from '@/lib/categories';
 
 export const metadata: Metadata = pageMeta(
-  'Furniture',
-  'Signature luxury furniture by Marquis Manor — sofas, center tables, consoles and chairs, designed and manufactured in-house and made to order.',
+  'Categories',
+  'Signature luxury furniture by Marquis Manor — chairs, tables, bars, beds, consoles, sofas and tall units, designed and manufactured in-house and made to order.',
 );
 
-// Furniture: opening photo, catalogue, craft, invitation. Pieces: PRODUCTS in content/marquis.ts.
-// Styles: "Furniture" at the end of app.css.
+// Categories: the categories of themarquismanor.com, each shown by one of its pieces (lib/categories.ts).
 export default function FurniturePage() {
+  const cards = CATEGORY_TREE.filter((c) => c.cover).map((c) => {
+    const lead = findProduct(c.cover!)!;
+    return {
+      id: c.slug,
+      name: c.name,
+      mood: `${categorySize(c)} pieces`,
+      short: c.kinds.filter(categorySize).map((k) => k.name).join(' · ') || lead.name,
+      story: lead.description,
+      cover: coverUrl(c),
+      alt: lead.name,
+      href: `${ROUTES.furniture}/${c.slug}`,
+      label: `${c.name}, ${categorySize(c)} pieces`,
+    };
+  });
   return (
-    <main className="page mm-furniture">
-      <section className="mm-furn-hero" string="" string-id="furniture-hero" data-header-color="light">
-        <BaseImage fit className="photo" src="/images/marquis/collections/mask.webp" alt="Living room from the Mask collection" />
-        <h1>Signature Pieces</h1>
-        <p>Every piece is meticulously designed and manufactured entirely in-house.</p>
-      </section>
-      <FurnitureCatalogue />
-      <section className="mm-furn-craft" string="" string-id="furniture-craft" data-header-color="light">
-        <BaseImage fit className="photo" src="/images/marquis/studio/craftsmen.webp" alt="Artisans working timber by hand in a workshop" />
-        <div>
-          <h2>Luxury is in accuracy and moderation.</h2>
-          <p>We do not believe in wastefulness or volume production; we strive for excellence in details. Each curve is carefully designed, each texture premeditated and each finish finished to the utmost degree.</p>
-          <p>{CUSTOMISATION}</p>
-        </div>
-      </section>
-      <FurnitureVisit />
+    <main className="page mm-cat-page">
+      <CardCatalogue id="all-categories" title={['The Marquis', 'Manor', 'Categories']} count="Seven categories" noun="categories" cards={cards} other={{ text: 'View collections', href: ROUTES.collections }} />
       <MainFooter home id="objects" scope="data-v-e734a846" />
     </main>
   );

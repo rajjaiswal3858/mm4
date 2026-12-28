@@ -91,8 +91,8 @@ export default function Welcome({ scope }: { scope: string }) {
           {!mobile && <span className="hover-2" {...V} />}
         </div>
         {/* Side pieces are transparent product cut-outs (no room render / card backdrop). */}
-        <BaseImage scope={S} fit className="places -cutout" src="/images/marquis/spotlight/rossie-chair-cutout.webp" alt={PRODUCTS.rossieChair.name} string-copy-from="welcome" />
-        <BaseImage scope={S} fit className="items -cutout" src="/images/marquis/spotlight/egg-table-cutout.webp" alt={PRODUCTS.eggTable.name} string-copy-from="welcome" />
+        <BaseImage scope={S} fit className="places -cutout" src="/images/marquis/spotlight/princess-chair-cutout.webp" alt="Princess Dining Chair" string-copy-from="welcome" />
+        <BaseImage scope={S} fit className="items -cutout" src="/images/marquis/spotlight/penguin-table-cutout.webp" alt="Penguin Center Table" string-copy-from="welcome" />
       </GridRow>
       <svg className="welcome-path" viewBox="0 0 1440 1080" preserveAspectRatio="none" string="cursor" {...V}>
         <linearGradient id="welcome-path-gradient" x1="0" y1="0" x2="0" y2="1" {...V}>

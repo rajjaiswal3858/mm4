@@ -11,6 +11,7 @@ import { CONTACT, ENQUIRY, ROUTES, SITE } from '@/content/marquis';
 import { bus } from '@/lib/bus';
 import { startCookieConsent } from '@/lib/cookieConsent';
 import { trail } from '@/lib/cursorTrail';
+import { glideTo } from '@/lib/glide';
 import { createHeaderColorBinder } from '@/lib/headerColor';
 import { initStringTune, markPageHydrated, StringTuneInstance } from '@/lib/stringTune';
 import MainHeader from '../layout/MainHeader';
@@ -24,6 +25,10 @@ const Ctx = createContext<AppCtx>({ navigate: () => {} });
 export const useApp = () => useContext(Ctx);
 
 const TRANSITION_MS = 1200;
+
+/** Element a "#name" link leads to: the section with that id, else the page's own handler of such names. */
+const hashTarget = (hash: string) =>
+  hash ? document.getElementById(hash) ?? document.querySelector<HTMLElement>('[data-hash-target]') : null;
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -67,6 +72,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
         (st as unknown as { canRebuild: boolean }).canRebuild = true;
         st.onResize(true);
       }
+      // Links such as /collections#ocean open the page at that section.
+      const target = hashTarget(window.location.hash.slice(1));
+      if (target) {
+        const y = Math.ceil(target.getBoundingClientRect().top + window.scrollY);
+        window.scrollTo(0, y);
+        if (st) st.scrollPosition = y;
+        target.focus({ preventScroll: true });
+      }
       binder.current?.bind();
       busy.current = false;
     });
@@ -76,10 +89,19 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const navigate = useCallback(
     (href: string) => {
       if (busy.current) return;
-      if (href === pathname) return;
+      const [path, hash] = href.split('#');
+      if (path === pathname) {
+        const target = hashTarget(hash);
+        if (!target) return;
+        window.history.replaceState(window.history.state, '', href);
+        bus.emit('hash-target', hash);
+        glideTo(target);
+        target.focus({ preventScroll: true });
+        return;
+      }
       beginTransition();
       window.setTimeout(() => {
-        pending.current = href;
+        pending.current = path;
         router.push(href, { scroll: false });
       }, TRANSITION_MS);
     },

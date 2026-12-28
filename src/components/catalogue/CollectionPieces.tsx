@@ -7,10 +7,11 @@ import { ReactNode, useState } from 'react';
 import { bus } from '@/lib/bus';
 import MembersForm from './MembersForm';
 import PieceCard from './PieceCard';
+import ProductCodeSearch from './ProductCodeSearch';
 import { Piece, Teaser } from './types';
 import { useDialog } from './useDialog';
 
-export default function CollectionPieces({ title, pieces, teasers, categories, children }: { title: string; pieces: Piece[]; teasers: Teaser[]; categories: string[]; children?: ReactNode }) {
+export default function CollectionPieces({ title, pieces, teasers, categories, children, id }: { title: string; pieces: Piece[]; teasers: Teaser[]; categories: string[]; children?: ReactNode; id?: string }) {
   const [category, setCategory] = useState('');
   const dialog = useDialog();
   const fits = (p: { categories: string[] }) => !category || p.categories.includes(category);
@@ -18,7 +19,8 @@ export default function CollectionPieces({ title, pieces, teasers, categories, c
   const locked = teasers.filter(fits);
 
   return (
-    <div className="mm-pieces">
+    <div id={id} tabIndex={id ? -1 : undefined} className="mm-pieces">
+      <ProductCodeSearch />
       {children ? (
         <nav className="filter" aria-label="Filter by categories">
           <p>Filter by categories</p>

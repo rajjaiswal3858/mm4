@@ -35,6 +35,14 @@ Collection placement follows the file labels in "Selected seen randers", then th
 
 Scene PNGs are saved as JPEG quality 100, 4:4:4, at native pixels. Lossless WebP took about four times as long to decode and left the gallery blank between slides. New product cards are JPEG quality 100 at native pixels; their cut-outs are lossless WebP. The animated Signature Pieces row uses 800px copies (`row/`), drawn at about 130px, because scaling the full-size files on every frame made it stutter. The WebGL slideshow resamples its textures to at most 4096px.
 
+## Home gallery, 28 Dec 2026
+
+The home gallery (`Places`) now shows all 11 collections, each with its photo from the Drive folder `1-xg-k0_O5duCxYzCOl5U78elZVXuXbIX` (`collections/page/`). This is an exception to "one place per photo" below: the same photo opens the collection's own page. The seven `scenes/*-lounge` / `*-dining` rooms the gallery used before are no longer placed.
+
+## Collection page, 28 Dec 2026
+
+`/collections/<name>` no longer opens with the Drive room render. Its story stands beside the cut-out of its cover piece (`public/catalogue/covers/`, the one on its card on `/collections`). The pieces keep their earlier size (filter at the side, four to a row, same card text). An arrow under the opening glides to the pieces; arrows to the previous and next collection arrive when the visitor scrolls to the end of the pieces. Category pages keep the earlier layout.
+
 ## One place per photo, 25 Dec 2026
 
 No photo is used in two places. The rooms in `public/images/marquis/scenes/` come from "scene render (1).rar" (also in Drive), at their full pixel size, re-encoded as WebP (1.15 GB to 128 MB). File names say where they are used:

@@ -29,7 +29,14 @@ const PRODUCTS = data as Product[];
 
 export const findProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 
-export const toPiece = (p: Product): Piece => ({ slug: p.slug, name: p.name, description: p.description, categories: p.categories, photo: p.images.length > 0 });
+/** Product codes are compared without spaces and without regard to case: "hcco 05d25-1" finds HCCO05D25-1. */
+const code = (s: string) => s.replace(/\s+/g, '').toUpperCase();
+export const findByCode = (sku: string) => {
+  const wanted = code(sku);
+  return wanted ? PRODUCTS.find((p) => code(p.sku) === wanted) : undefined;
+};
+
+export const toPiece =(p: Product): Piece => ({ slug: p.slug, name: p.name, description: p.description, categories: p.categories, photo: p.images.length > 0 });
 
 export const collectionPieces = (collection: string, member: boolean) => visible(PRODUCTS.filter((p) => p.listed && p.collection === collection), member);
 

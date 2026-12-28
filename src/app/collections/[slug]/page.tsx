@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TLink from '@/components/app/TLink';
+import CollectionOnward from '@/components/catalogue/CollectionOnward';
 import CollectionPieces from '@/components/catalogue/CollectionPieces';
-import EnquireButton from '@/components/catalogue/EnquireButton';
+import ScrollArrow from '@/components/catalogue/ScrollArrow';
 import { slug as toSlug } from '@/components/collections/slug';
 import MainFooter from '@/components/layout/MainFooter';
 import { pageMeta } from '@/components/policy/pageMeta';
@@ -26,26 +27,31 @@ export default async function CollectionPage({ params }: Props) {
   const c = await find(params);
   if (!c) notFound();
   const i = COLLECTIONS.indexOf(c);
-  const next = COLLECTIONS[(i + 1) % COLLECTIONS.length];
-  const room = c.image.replace('/images/marquis/collections/', '/marquis/collections/page/');
+  const n = COLLECTIONS.length;
+  const stop = (k: number) => {
+    const to = COLLECTIONS[(k + n) % n];
+    return { name: to.name, href: `${ROUTES.collections}/${toSlug(to.name)}` };
+  };
+  const shelf = collectionPieces(toSlug(c.name), await isMember());
+  const count = shelf.pieces.length + shelf.teasers.length;
   return (
     <main className="page mm-cat-page">
-      <section className="mm-shelf" string="" string-id="collection" data-header-color="light">
+      <section className="mm-shelf -collection" string="" string-id="collection" data-header-color="light">
         <nav className="crumbs" aria-label="Breadcrumb"><TLink className="-nl" href={ROUTES.collections}>Collections</TLink> <span aria-current="page">{c.name}</span></nav>
-        <div className="intro">
-          <div>
-            <p className="no">N° {String(i + 1).padStart(2, '0')}</p>
+        <header className="hero">
+          <div className="words">
+            <p className="no">Collection N° {String(i + 1).padStart(2, '0')}</p>
             <h1>{c.name}</h1>
             <p className="mood">{c.mood}</p>
             <p className="story">{c.description}</p>
+            {count > 0 && <p className="tally">{count} {count === 1 ? 'piece' : 'pieces'} <span>Made to order</span></p>}
           </div>
-          <img src={`/images/sized/1920${room}`} srcSet={`/images/sized/960${room} 960w, /images/sized/1920${room} 1920w`} sizes="(min-width: 1024px) 50vw, 100vw" alt={`Interior from the ${c.name} collection`} />
-        </div>
-        <CollectionPieces title={`${c.name} collection`} {...collectionPieces(toSlug(c.name), await isMember())} />
-        <div className="onward">
-          <EnquireButton about={`the ${c.name} collection`}>Enquire about this collection</EnquireButton>
-          <TLink className="-nl" href={`${ROUTES.collections}/${toSlug(next.name)}`}>Next: {next.name}</TLink>
-        </div>
+          {/* Cut-out of the collection's cover piece (the same one as on its card on /collections); no room render. */}
+          <div className="piece"><img src={`/catalogue/covers/${toSlug(c.name)}.webp`} alt={`A piece from the ${c.name} collection`} /></div>
+          {count > 0 && <ScrollArrow href="#pieces">Explore the pieces</ScrollArrow>}
+        </header>
+        <CollectionPieces id="pieces" title={`${c.name} collection`} {...shelf} />
+        <CollectionOnward prev={stop(i - 1)} next={stop(i + 1)} about={`the ${c.name} collection`} />
       </section>
       <MainFooter home id="places" scope="data-v-e3595c40" />
     </main>

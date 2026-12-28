@@ -929,7 +929,9 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-cat h1 > span:nth-child(2) { margin-left: 2.6em; }
 .mm-cat h1 > span:nth-child(3) { margin-left: 1.2em; }
 .mm-cat .head p { color: rgba(var(--c-yellow-rgb), 0.75); font-size: var(--fs-m); line-height: 1.5; text-transform: uppercase; }
-.mm-cat ul { display: grid; gap: var(--g-gap); list-style: none; margin: var(--h3) 0 0; padding: 0 0 var(--h0); position: relative; }
+/* Flex, not grid: a last row that is not full sits in the middle. */
+.mm-cat ul { --cols: 1; display: flex; flex-wrap: wrap; gap: var(--g-gap); justify-content: center; list-style: none; margin: var(--h3) 0 0; padding: 0 0 var(--g-gap); position: relative; }
+.mm-cat ul > li { box-sizing: border-box; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--g-gap)) / var(--cols) - 0.5px); min-width: 0; }
 .mm-cat li { list-style: none; }
 
 /* Card: a rounded square. The paper is its own layer, behind what stands on it. */
@@ -964,7 +966,8 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-cat .card .dot { border: 1px solid var(--gold); border-radius: 50%; height: 1.4rem; position: absolute; right: 0.9rem; top: 0.9rem; width: 1.4rem; }
 .mm-cat .card .dot::after { background-color: var(--gold); border-radius: 50%; content: ""; inset: 34%; position: absolute; transition: scale 0.5s var(--f-cubic); }
 
-.mm-cat .visit { border: 1px solid rgba(var(--c-yellow-rgb), 0.25); border-radius: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--h5); justify-content: space-between; padding: var(--h6); }
+/* The appointment band, under the cards. */
+.mm-cat .visit { border: 1px solid rgba(var(--c-yellow-rgb), 0.25); border-radius: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--h5); justify-content: space-between; margin: var(--h5) 0 var(--h0); padding: var(--h6); position: relative; }
 .mm-cat .visit p { font-family: var(--font-t-1); font-size: var(--h5); line-height: 1.15; }
 .mm-cat .visit div { align-items: center; display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
 .mm-cat .visit .button, .mm-cat .visit .button .text { color: var(--c-black); }
@@ -981,13 +984,16 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 }
 .mm-ticket:has(a:focus-visible) .more { grid-template-rows: 1fr; opacity: 1; }
 .mm-ticket:has(a:focus-visible) .less { grid-template-rows: 0fr; opacity: 0; }
-@media (min-width: 700px) { .mm-cat ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) {
+  .mm-cat ul { --cols: 2; }
+  .mm-cat .visit { align-items: center; flex-direction: row; padding: var(--h5) var(--h4); }
+  .mm-cat .visit div { flex: none; }
+}
 @media (min-width: 1024px) {
   .mm-cat h1 { font-size: var(--h2); }
   .mm-cat .head { align-items: end; grid-template-columns: 1fr auto; }
   .mm-cat .head p { text-align: right; }
-  .mm-cat ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mm-cat .visit.-wide { grid-column: span 2; }
+  .mm-cat ul { --cols: 3; }
   .mm-cat .strip { align-items: center; background-color: var(--c-black); border-top: 1px solid rgba(var(--c-yellow-rgb), 0.16); bottom: 0; color: rgba(var(--c-yellow-rgb), 0.75); display: grid; font-size: var(--fs-mm); grid-template-columns: 1fr auto 1fr; margin: 0 calc(var(--g-margin) * -1); padding: 0.8rem var(--g-margin) 1.3rem; position: sticky; text-transform: uppercase; z-index: 2; }
   .mm-cat .count { align-items: center; display: flex; gap: 0.8rem; justify-self: end; }
   .mm-cat .count::after { background: radial-gradient(circle at calc(100% - 0.35rem) 50%, var(--gold) 0.22rem, transparent 0.25rem), linear-gradient(to right, transparent, var(--gold)) 0 50% / calc(100% - 0.35rem) 1px no-repeat; content: ""; height: 0.8rem; width: 2.4rem; }
@@ -1015,6 +1021,17 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 .mm-btn:disabled { cursor: progress; opacity: 0.7; }
 @media (hover: hover) { .mm-btn:hover { background-color: #d9bd84; } }
 .mm-sr { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+
+/* Search by product code: on the catalogue pages, above the cards. */
+.mm-code { --gold: #c6a667; display: grid; gap: 0.5rem; margin-top: var(--h4); max-width: 34rem; position: relative; }
+.mm-pieces > .mm-code { grid-column: 1 / -1; margin-top: 0; }
+.mm-code label { color: var(--c-yellow); font-family: var(--font-t-1); font-size: var(--h6); }
+.mm-code > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.mm-code input { background-color: rgba(var(--c-yellow-rgb), 0.06); border: 1px solid rgba(var(--c-yellow-rgb), 0.35); border-radius: 0.5rem; box-sizing: border-box; color: var(--c-yellow); flex: 1 1 12rem; font-family: var(--font-b-regular); font-size: max(var(--p), 16px); min-width: 0; padding: 0.8rem 0.9rem; text-transform: uppercase; }
+.mm-code input::placeholder { color: rgba(var(--c-yellow-rgb), 0.45); text-transform: none; }
+.mm-code input[aria-invalid="true"] { border-color: #e58a6c; }
+.mm-code :is(input, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.mm-code [role="alert"] { color: #f0a58c; font-size: var(--fs-m); line-height: 1.5; margin: 0; min-height: 1.5em; }
 
 .mm-pieces { display: grid; gap: var(--h5) var(--h4); margin-top: var(--h1); }
 .mm-pieces .filter p { font-family: var(--font-t-1); font-size: var(--h6); margin-bottom: 0.6rem; }
@@ -1121,8 +1138,8 @@ body:has(.mm-cat-page) header[data-v-81ce8483]:not(.-dark) { background-image: l
 @media (max-width: 1279px) { .mm-pieces .locked li:nth-child(n + 7) { display: none; } }
 @media (min-width: 1280px) {
   .mm-piece .more p { -webkit-line-clamp: 7; }
-  .mm-cat ul, .mm-shelf :is(.list, .related) ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mm-cat .visit.-wide { grid-column: auto; }
+  .mm-cat ul { --cols: 4; }
+  .mm-shelf :is(.list, .related) ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { :is(.mm-cat, .mm-shelf, .mm-ticket) *, .mm-dialog[open] { animation: none !important; transition: none !important; } }
 
@@ -1170,3 +1187,50 @@ html.-isolate .mm-quick { visibility: hidden; }
 
 /* Footer on phones: "Categories" is longer than the word it replaced, so it starts further left. */
 @media (max-width: 1023px) { footer .-w.block nav a.objects[data-v-a41b36d1] { grid-column-start: 2; } }
+
+/* Collection page (app/collections/[slug]), 28 Dec 2026: no room render. The story stands beside a cut-out piece,
+   the pieces keep their earlier size (filter at the side, four to a row), and arrows arrive with the scroll. */
+.mm-shelf.-collection .hero { display: grid; gap: var(--h5); padding-top: var(--h6); position: relative; }
+.mm-shelf.-collection .hero .no { align-items: center; color: var(--gold); display: flex; font-family: var(--font-b-medium); font-size: var(--fs-mm); gap: 0.9rem; letter-spacing: 0.24em; text-transform: uppercase; }
+.mm-shelf.-collection .hero .no::after { background-color: var(--gold); content: ""; height: 1px; opacity: 0.6; width: 3.5rem; }
+.mm-shelf.-collection .hero h1 { margin-top: var(--h6); }
+.mm-shelf.-collection .hero .mood { color: rgba(var(--c-yellow-rgb), 0.8); font-size: var(--fs-m); letter-spacing: 0.24em; margin-top: var(--h6); text-transform: uppercase; }
+.mm-shelf.-collection .hero .story { color: rgba(var(--c-yellow-rgb), 0.82); font-size: var(--p); line-height: 1.6; margin-top: var(--h5); max-width: 34rem; text-wrap: pretty; }
+.mm-shelf.-collection .hero .tally { align-items: center; display: flex; font-family: var(--font-t-1); font-size: var(--h6); gap: 0.9rem; margin-top: var(--h5); }
+.mm-shelf.-collection .hero .tally span { border-left: 1px solid rgba(var(--c-yellow-rgb), 0.35); color: rgba(var(--c-yellow-rgb), 0.75); font-family: var(--font-b-regular); font-size: var(--fs-mm); letter-spacing: 0.2em; padding-left: 0.9rem; text-transform: uppercase; }
+.mm-shelf.-collection .hero .piece { aspect-ratio: 1; background: radial-gradient(closest-side, rgba(var(--c-yellow-rgb), 0.13), rgba(var(--c-brown-rgb), 0.12) 55%, transparent); justify-self: center; max-width: min(34rem, 58svh); position: relative; width: 100%; }
+.mm-shelf.-collection .hero .piece::after { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); bottom: 7%; content: ""; height: 7%; left: 18%; position: absolute; right: 18%; z-index: 0; }
+.mm-shelf.-collection .hero .piece img { display: block; filter: drop-shadow(0 1.4rem 1.2rem rgba(0, 0, 0, 0.45)); height: 100%; inset: 0; object-fit: contain; padding: 9%; box-sizing: border-box; position: absolute; width: 100%; z-index: 1; }
+
+.mm-shelf.-collection .mm-pieces { margin-top: var(--h4); outline: none; padding-top: 6rem; }
+.mm-shelf.-collection .cue { align-items: center; color: rgba(var(--c-yellow-rgb), 0.8); display: flex; font-family: var(--font-b-medium); font-size: var(--fs-mm); gap: 1rem; justify-self: center; letter-spacing: 0.24em; text-decoration: none; text-transform: uppercase; transition: opacity 0.6s var(--f-cubic), translate 0.6s var(--f-cubic); }
+.mm-shelf.-collection .cue i { border: 1px solid rgba(198, 166, 103, 0.7); border-radius: 50%; display: grid; height: 3rem; overflow: hidden; place-items: center; transition: background-color 0.4s var(--f-cubic); width: 3rem; }
+.mm-shelf.-collection :is(.cue, .onward) svg { display: block; fill: none; height: 1.3rem; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.3; width: 1.3rem; }
+.mm-shelf.-collection .cue svg { animation: mm-cue 2.2s var(--f-cubic) infinite; }
+.mm-shelf.-collection .cue.-gone { opacity: 0; pointer-events: none; translate: 0 1.2rem; }
+@keyframes mm-cue { 0% { opacity: 0; translate: 0 -1.1rem; } 35%, 65% { opacity: 1; translate: 0; } 100% { opacity: 0; translate: 0 1.1rem; } }
+
+
+.mm-shelf.-collection .onward.-arrows { align-items: center; display: grid; gap: var(--h5) 1.5rem; grid-template-columns: 1fr 1fr; margin-top: var(--h1); padding-top: var(--h4); }
+.mm-shelf.-collection .onward .mm-btn { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+.mm-shelf.-collection .onward .go { align-items: center; display: flex; font-family: inherit; font-size: inherit; gap: 1.1rem; min-width: 0; opacity: 0; text-decoration: none; transition: opacity 0.9s var(--f-cubic), translate 0.9s var(--f-cubic); translate: -2.5rem 0; }
+.mm-shelf.-collection .onward .go.-next { justify-content: flex-end; text-align: right; transition-delay: 0.12s; translate: 2.5rem 0; }
+.mm-shelf.-collection .onward.-in .go { opacity: 1; translate: 0; }
+.mm-shelf.-collection .onward .go span { display: grid; gap: 0.35rem; min-width: 0; }
+.mm-shelf.-collection .onward .go small { color: var(--gold); font-family: var(--font-b-medium); font-size: var(--fs-mm); letter-spacing: 0.22em; text-transform: uppercase; }
+.mm-shelf.-collection .onward .go b { font-family: var(--font-t-1); font-size: min(var(--h4), 7vw); font-weight: 400; line-height: 1.05; text-transform: uppercase; }
+.mm-shelf.-collection .onward .go i { border: 1px solid rgba(198, 166, 103, 0.7); border-radius: 50%; display: grid; flex: none; height: 3.6rem; overflow: hidden; place-items: center; transition: background-color 0.4s var(--f-cubic); width: 3.6rem; }
+.mm-shelf.-collection .onward .go svg { transition: translate 0.9s var(--f-cubic) 0.25s, stroke 0.4s var(--f-cubic); translate: -2.4rem 0; }
+.mm-shelf.-collection .onward.-in .go svg { translate: 0; }
+.mm-shelf.-collection .onward .go.-prev i { rotate: 180deg; }
+@media (hover: hover) {
+  .mm-shelf.-collection :is(.cue, .onward .go):hover i { background-color: var(--gold); }
+  .mm-shelf.-collection :is(.cue, .onward .go):hover svg { stroke: var(--c-black); }
+}
+@media (min-width: 1024px) {
+  .mm-shelf.-collection .hero { align-items: center; column-gap: var(--h3); grid-template-columns: 1.05fr 0.95fr; }
+  .mm-shelf.-collection .hero .cue { grid-column: 1 / -1; }
+  .mm-shelf.-collection .onward.-arrows { grid-template-columns: 1fr auto 1fr; }
+  .mm-shelf.-collection .onward .mm-btn { grid-column: auto; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mm-shelf.-collection .cue svg { animation: none; } }

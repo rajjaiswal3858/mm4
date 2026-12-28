@@ -7,6 +7,7 @@ import { ENQUIRY, SITE } from '@/content/marquis';
 import { bus } from '@/lib/bus';
 import TLink from '../app/TLink';
 import BaseButton from '../base/BaseButton';
+import ProductCodeSearch from './ProductCodeSearch';
 
 export type Card = { id: string; name: string; mood: string; short: string; story: string; cover: string; alt: string; href: string; label: string };
 type Props = { id: string; title: string[]; count: string; noun: string; cards: Card[]; other: { text: string; href: string } };
@@ -50,6 +51,7 @@ export default function CardCatalogue({ id, title, count, noun, cards, other }: 
           {SITE.motto}
         </p>
       </div>
+      <ProductCodeSearch />
       <ul ref={list}>
         {cards.map((item, i) => (
           <li key={item.id} className="mm-ticket card -a-to-top" style={{ '--l-delay': String((i % 4) * 0.1) } as CSSProperties} string="">
@@ -67,14 +69,14 @@ export default function CardCatalogue({ id, title, count, noun, cards, other }: 
             <TLink className="-nl cover" href={item.href} aria-label={item.label} />
           </li>
         ))}
-        <li className={total % 3 === 1 ? 'visit -wide' : 'visit'}>
-          <p>Book an appointment to view our luxury catalogue.</p>
-          <div>
-            <BaseButton text={ENQUIRY.open} big reverse onClick={() => bus.emit('toggle-form')} />
-            <TLink href={other.href}>{other.text}</TLink>
-          </div>
-        </li>
       </ul>
+      <div className="visit">
+        <p>Book an appointment to view our luxury catalogue.</p>
+        <div>
+          <BaseButton text={ENQUIRY.open} big reverse onClick={() => bus.emit('toggle-form')} />
+          <TLink href={other.href}>{other.text}</TLink>
+        </div>
+      </div>
       <div className="strip" aria-hidden="true">
         <span>{SITE.name} — {SITE.logo.tagline}</span>
         <span>{page < pages ? `Scroll to explore more ${noun}` : 'Experience by appointment'}</span>

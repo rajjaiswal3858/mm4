@@ -189,18 +189,14 @@ export const MASK: Collection = {
 
 // Every photo is used in one place only: the rooms on the collection pages (collections/page/), in the home
 // gallery (below) and in the header menu (menuPhoto) are all different. See "One place per photo" in CONTENT_MAPPING.md.
-const homeRoom = (name: string, scene: string): Collection => ({ ...COLLECTIONS.find((c) => c.name === name)!, image: `${IMG}/scenes/${scene}.webp` });
-
-/** The seven collections in the home page gallery. */
-export const HOME_COLLECTIONS: Collection[] = [
-  homeRoom('Ocean', 'dolphin-chair-dining'),
-  homeRoom('Astronomica', 'halo-chair-lounge'),
-  homeRoom('Jungle Book', 'saddle-chair-lounge'),
-  homeRoom('Marquis Sustainable', 'mask-sofa-lounge'),
-  homeRoom('Circus', 'circus-dining'),
-  homeRoom('House of Cards', 'deck-of-cards-lounge'),
-  homeRoom('Angel', 'wing-chair-lounge'),
-];
+/**
+ * The home page gallery: all eleven collections, each with its photo from the Drive folder
+ * 1-xg-k0_O5duCxYzCOl5U78elZVXuXbIX (collections/page/, the same photo that opens the collection's own page).
+ */
+export const HOME_COLLECTIONS: Collection[] = COLLECTIONS.map((c) => ({
+  ...c,
+  image: c.image.replace('/collections/', '/collections/page/'),
+}));
 
 /** Photo of a collection or category in the header menu, in its smallest size. */
 export const menuPhoto = (slug: string) => `/images/sized/960/marquis/scenes/menu-${slug}.webp`;
